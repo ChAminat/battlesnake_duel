@@ -8,6 +8,7 @@ Rules reference: https://docs.battlesnake.com/rules
 
 from collections import deque
 from dataclasses import dataclass
+from functools import lru_cache
 from math import isfinite
 from time import perf_counter
 
@@ -17,6 +18,7 @@ DEFAULT_WEIGHTS = {
     "space": 35.0, "territory": 70.0, "length": 10.0,
     "food": 10.0, "hunger": 40.0, "health": 0.15,
     "trap": 20.0, "mobility": 5.0, "center": 0.3,
+    "safe_space": 20.0, "food_distance": 0.0, "survival": 1.0,
 }
 WIN = 100000.0
 
@@ -159,17 +161,56 @@ def legal_moves(state: State, snake_id: str) -> list[str]:
     return result
 
 
+@lru_cache(maxsize=16)
+def _board_neighbors(width: int, height: int) -> dict[Point, tuple[Point, ...]]:
+    """Cache board geometry only; no game position is retained between calls."""
+    return {(x, y): tuple((x + dx, y + dy) for dx, dy in DIRECTIONS.values()
+                         if 0 <= x + dx < width and 0 <= y + dy < height)
+            for x in range(width) for y in range(height)}
+
+
 def _distances(state: State, start: Point, blocked: set[Point]) -> dict[Point, int]:
     distances = {start: 0}
     queue = deque([start])
+    adjacent = _board_neighbors(state.width, state.height)
     while queue:
         p = queue.popleft()
-        for dx, dy in DIRECTIONS.values():
-            q = p[0] + dx, p[1] + dy
-            if _inside(state, q) and q not in blocked and q not in distances:
+        for q in adjacent.get(p, ()):
+            if q not in blocked and q not in distances:
                 distances[q] = distances[p] + 1
                 queue.append(q)
     return distances
+
+
+def _safe_area(state: State, mine: Snake, blocked: set[Point],
+               opponents: list[tuple[Snake, dict[Point, int]]]) -> int:
+    """Reachable space without crossing a cell an opponent can claim first.
+
+    Plain Voronoi counts can include cells beyond a corridor that the other
+    head can close. This flood fill checks every intermediate cell. Like the
+    other area estimates it is a conservative heuristic, not a proof that a
+    moving opponent will actually occupy all threatened cells.
+    """
+    if not opponents:
+        return len(_distances(state, mine.head, blocked))
+    distances = {mine.head: 0}
+    queue = deque([mine.head])
+    adjacent = _board_neighbors(state.width, state.height)
+    size = len(mine.body)
+    while queue:
+        p = queue.popleft()
+        distance = distances[p] + 1
+        for q in adjacent.get(p, ()):
+            if q in blocked or q in distances:
+                continue
+            if any(distance > enemy_dist.get(q, 10000) or (
+                    distance == enemy_dist.get(q, 10000)
+                    and size <= len(enemy.body))
+                   for enemy, enemy_dist in opponents):
+                continue
+            distances[q] = distance
+            queue.append(q)
+    return len(distances)
 
 
 def _weights(custom: dict | None) -> dict[str, float]:
@@ -197,7 +238,9 @@ def _position_score(state: State, mine: Snake, w: dict[str, float]) -> float:
     score -= w["center"] * center_distance
     if opponents:
         longest = max(len(s.body) for s in opponents)
-        score += w["length"] * max(-6, min(6, size - longest))
+        # A cap at +/-6 made another meal nearly worthless when far behind.
+        # Keep the incentive to grow at every length difference.
+        score += w["length"] * (size - longest)
         territory = 0
         for p, distance in dm.items():
             if all(distance < other.get(p, 10000) or (
@@ -205,6 +248,9 @@ def _position_score(state: State, mine: Snake, w: dict[str, float]) -> float:
                    for s, other in others):
                 territory += 1
         score += w["territory"] * territory / total
+        if w["safe_space"]:
+            safe_area = _safe_area(state, mine, blocked, others)
+            score -= w["safe_space"] * max(0, size + 2 - safe_area)
     # Prefer uncontested food, but still consider contested food when starving.
     food_distances = []
     for p in state.food:
@@ -218,6 +264,9 @@ def _position_score(state: State, mine: Snake, w: dict[str, float]) -> float:
         distance = min(food_distances)
         urgency = w["food"] + w["hunger"] * max(0, 40 - mine.health) / 40
         score += urgency / (distance + 1)
+        # Optional, separately tunable approach incentive; the cap prevents a
+        # far-away next meal from erasing the reward for eating this one.
+        score -= w["food_distance"] * min(distance, 8)
         score -= 8 * max(0, distance + 4 - mine.health)
     elif mine.health < 30:
         score -= 2 * (30 - mine.health)
@@ -236,6 +285,101 @@ def evaluate(state: State, you_id: str, weights: dict | None = None) -> float:
 
 class _SearchTimeout(Exception):
     pass
+
+
+def _head_safe_moves(state: State, snake_id: str, moves: list[str]) -> list[str]:
+    """Prefer avoiding an immediate losing head collision; allow forced risk."""
+    mine = next(s for s in state.snakes if s.id == snake_id)
+    threatened = set()
+    for other in state.snakes:
+        if other.id == snake_id or len(other.body) < len(mine.body):
+            continue
+        threatened.update(_neighbor(other.head, a)
+                          for a in legal_moves(state, other.id))
+    return [a for a in moves if _neighbor(mine.head, a) not in threatened]
+
+
+def _forecast_move(state: State, snake_id: str) -> str:
+    """One cheap opponent forecast, deliberately separate from minimax.
+
+    Continue the current heading while it is legal and health is comfortable;
+    otherwise use an accessible food path. This models a moving barrier, not
+    a promise that a real opponent will follow the predicted continuation.
+    """
+    mine = next(s for s in state.snakes if s.id == snake_id)
+    moves = legal_moves(state, snake_id)
+    if not moves:
+        return _default_move(mine)
+    moves = _head_safe_moves(state, snake_id, moves) or moves
+    for other in state.snakes:
+        if other.id == snake_id or len(other.body) >= len(mine.body):
+            continue
+        escapes = legal_moves(state, other.id)
+        if len(escapes) == 1:
+            target = _neighbor(other.head, escapes[0])
+            interception = next((a for a in moves
+                                 if _neighbor(mine.head, a) == target), None)
+            if interception is not None:
+                return interception
+    forward = _default_move(mine)
+    if forward in moves and mine.health > 20:
+        return forward
+    blocked = {p for s in state.snakes for p in s.body[:-1]}
+    adjacent = _board_neighbors(state.width, state.height)
+    distances = {p: 0 for p in state.food}
+    queue = deque(distances)
+    while queue:
+        p = queue.popleft()
+        for q in adjacent.get(p, ()):
+            if q not in blocked and q not in distances:
+                distances[q] = distances[p] + 1
+                queue.append(q)
+    return min(moves, key=lambda a: (
+        distances.get(_neighbor(mine.head, a), 10000),
+        a != forward,
+        -sum(q not in blocked for q in adjacent.get(_neighbor(mine.head, a), ())),
+    ))
+
+
+def _survival_probe(state: State, you_id: str, opponent_id: str,
+                    horizon: int, deadline: float, node_limit: int = 800) -> tuple[int, int]:
+    """Exact own-body motion under one forecast; bounded tactical heuristic.
+
+    A completed failure means no continuation under this forecast and our
+    immediate-head-safety policy. A time/node cutoff is UNKNOWN, never failure.
+    The caller discards an incomplete comparison rather than biasing later
+    root moves. No future random food is invented.
+    """
+    nodes, reached = 0, -1
+    failed = set()
+
+    def visit(position: State, depth: int) -> bool:
+        nonlocal nodes, reached
+        nodes += 1
+        if nodes > node_limit or perf_counter() >= deadline:
+            raise _SearchTimeout
+        ids = {s.id for s in position.snakes}
+        if you_id not in ids:
+            return False
+        reached = max(reached, depth)
+        if depth >= horizon or opponent_id not in ids:
+            return True
+        key = position, depth
+        if key in failed:
+            return False
+        moves = legal_moves(position, you_id)
+        moves = _head_safe_moves(position, you_id, moves) or moves
+        # Both players choose from the same pre-move state.
+        reply = _forecast_move(position, opponent_id)
+        for move in moves:
+            child = advance(position, {you_id: move, opponent_id: reply})
+            if visit(child, depth + 1):
+                return True
+        failed.add(key)
+        return False
+
+    found = visit(state, 0)
+    return (horizon if found else reached), nodes
 
 
 def choose_move_with_info(payload: dict, *, budget_ms: float = 60.0,
@@ -296,15 +440,24 @@ def choose_move_with_info(payload: dict, *, budget_ms: float = 60.0,
             initial[a] = _position_score(preview, me, w) - threat
     best_move = max(choices, key=lambda a: initial[a])
     best_value = initial[best_move]
+    root_values = initial.copy()
     completed_depth = 1
     if len(opponents) != 1:
         return best_move, {"depth": completed_depth, "nodes": nodes,
                            "elapsed_ms": (perf_counter() - started) * 1000}
 
+    # Tight positions need a longer, cheap view of moving bodies. Reserve part
+    # of the same budget rather than adding time after the minimax deadline.
+    blocked = {p for s in state.snakes for p in s.body[:-1]}
+    other_distances = [(s, _distances(state, s.head, blocked)) for s in opponents]
+    crowded = (w["survival"] > 0 and len(choices) > 1 and len(mine.body) >= 8
+               and _safe_area(state, mine, blocked, other_distances) < len(mine.body) + 6)
+    search_deadline = deadline - (min(20.0, budget_ms * 0.65) / 1000 if crowded else 0)
+
     cache: dict[tuple[State, int], float] = {}
 
     def search(position: State, depth: int, alpha: float) -> float:
-        if perf_counter() >= deadline:
+        if perf_counter() >= search_deadline:
             raise _SearchTimeout
         ids = {s.id for s in position.snakes}
         if depth == 0 or you_id not in ids or len(ids) < 2:
@@ -331,11 +484,12 @@ def choose_move_with_info(payload: dict, *, budget_ms: float = 60.0,
     for depth in range(2, max_depth + 1):
         try:
             iteration_best, iteration_move = -float("inf"), best_move
+            iteration_values = {}
             ordered = sorted(choices, key=lambda a: (a == best_move, initial[a]), reverse=True)
             for a in ordered:
                 worst = float("inf")
                 for b in responses:
-                    if perf_counter() >= deadline:
+                    if perf_counter() >= search_deadline:
                         raise _SearchTimeout
                     child = advance(state, {you_id: a, opponent_id: b})
                     worst = min(worst, search(child, depth - 1, iteration_best))
@@ -343,12 +497,63 @@ def choose_move_with_info(payload: dict, *, budget_ms: float = 60.0,
                         break
                 if worst > iteration_best:
                     iteration_best, iteration_move = worst, a
+                iteration_values[a] = worst
             best_move, best_value = iteration_move, iteration_best
+            root_values = iteration_values
             completed_depth = depth
         except _SearchTimeout:
             break
+    survival_info = {}
+    minimax_move, minimax_score = best_move, best_value
+    if crowded and best_value < WIN / 2 and perf_counter() < deadline:
+        horizon = max(12, min(24, len(mine.body) + 2))
+        # A terminal loss proven by a completed minimax iteration is stronger
+        # evidence than a heuristic forecast. Retain a proven draw/non-loss.
+        viable = [a for a in choices if root_values[a] > -WIN] or choices
+        safe_choices = _head_safe_moves(state, you_id, viable)
+        candidates = safe_choices or viable
+        # With no safe immediate action we must take a chance. Use the same
+        # forecast to choose that chance, rather than assuming every option is
+        # equally doomed and blindly returning the first direction.
+        forecast_responses = responses if safe_choices else [_forecast_move(state, opponent_id)]
+        likely_response = _forecast_move(state, opponent_id)
+        profiles, rollout_nodes = {}, 0
+        worst_profiles, response_profiles = {}, {}
+        try:
+            for a in candidates:
+                outcomes = {}
+                for b in forecast_responses:
+                    child = advance(state, {you_id: a, opponent_id: b})
+                    survived, count = _survival_probe(child, you_id, opponent_id,
+                                                      horizon - 1, deadline)
+                    rollout_nodes += count
+                    outcomes[b] = survived + 1
+                # Long forecasts are uncertain. Give the current-heading
+                # forecast extra weight rather than treating every speculative
+                # turn as an adversarial certainty. Immediate tactics still
+                # come from minimax and the head-safety filter above.
+                normalizer = sum(3 if b == likely_response else 1 for b in outcomes)
+                profiles[a] = sum(v * (3 if b == likely_response else 1)
+                                  for b, v in outcomes.items()) / normalizer
+                worst_profiles[a] = min(outcomes.values())
+                response_profiles[a] = outcomes
+            predicted_best = max(profiles.values())
+            # Only change a completed minimax decision when the longer body
+            # forecast distinguishes it from a better survival alternative.
+            if profiles.get(best_move, 0) < predicted_best:
+                best_move = max(candidates, key=lambda a: (profiles[a], initial[a]))
+            survival_info = {"horizon": horizon, "nodes": rollout_nodes,
+                             "survival_by_move": profiles,
+                             "worst_by_move": worst_profiles,
+                             "forecast_response": likely_response,
+                             "responses_by_move": response_profiles}
+        except _SearchTimeout:
+            survival_info = {"horizon": horizon, "incomplete": True}
     return best_move, {"depth": completed_depth, "nodes": nodes,
-                       "score": round(best_value, 3),
+                       "score": round(root_values[best_move], 3),
+                       "minimax_move": minimax_move,
+                       "minimax_score": round(minimax_score, 3),
+                       "survival": survival_info,
                        "elapsed_ms": (perf_counter() - started) * 1000}
 
 
