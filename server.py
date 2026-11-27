@@ -15,7 +15,7 @@ from wsgiref.simple_server import WSGIServer, make_server
 
 from snake import choose_move_with_info
 
-VERSION = "1.0.0"
+VERSION = "2.0.0"
 MAX_BODY_BYTES = 1_048_576
 LOG = logging.getLogger("battlesnake")
 
@@ -83,8 +83,8 @@ def app(environ, start_response):
         return reply(start_response, "200 OK", {})
 
     started = time.perf_counter()
-    budget = env_number("MOVE_BUDGET_MS", 60.0, 5.0, 200.0)
-    depth = int(env_number("MAX_DEPTH", 3, 1, 5))
+    budget = env_number("MOVE_BUDGET_MS", 30.0, 5.0, 200.0)
+    depth = int(env_number("MAX_DEPTH", 2, 1, 5))
     game = data.get("game")
     if isinstance(game, dict):
         try:
