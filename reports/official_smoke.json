@@ -1,0 +1,195 @@
+{
+  "kind": "official_rules_cli_http_smoke_test_not_arena",
+  "cli_version": "1.2.3",
+  "download_url": "https://github.com/BattlesnakeOfficial/rules/releases/download/v1.2.3/battlesnake_1.2.3_Linux_x86_64.tar.gz",
+  "archive_sha256": "9b25cacec0d3a4ce8e49ac2cd3337af2b04ece83f28f1bb84cb089063de0814d",
+  "cpu_affinity": [
+    1
+  ],
+  "all_processes_pinned_to_same_core": true,
+  "settings": {
+    "budget_ms": 30,
+    "depth": 3,
+    "engine_timeout_ms": 500
+  },
+  "snake_sha256": "30dfa8cff5a09fe73605753dde1a746bf9dfb050e9a169d2b870f4b42987ac6c",
+  "server_sha256": "bd3003600e20edd40542d4e92dd31b9fb8466ae2a0770ce9cf11c29ef46b53a0",
+  "games": [
+    {
+      "toy_opponent": "space",
+      "seed": 9001,
+      "swapped": false,
+      "exit_code": 0,
+      "result": {
+        "winnerId": "8a168bdc-e8c3-412a-a93b-6af000f82e66",
+        "winnerName": "Candidate",
+        "isDraw": false
+      },
+      "last_turn": 176,
+      "seconds": 3.63,
+      "engine_error_lines": [],
+      "command": [
+        "/workspace/scratch/f289590f035f/official-rules-bin/battlesnake",
+        "play",
+        "--width",
+        "11",
+        "--height",
+        "11",
+        "--gametype",
+        "standard",
+        "--map",
+        "standard",
+        "--timeout",
+        "500",
+        "--seed",
+        "9001",
+        "--output",
+        "/workspace/scratch/f289590f035f/official-game-final-0.jsonl",
+        "--name",
+        "Candidate",
+        "--url",
+        "http://127.0.0.1:8010",
+        "--name",
+        "Toy-space",
+        "--url",
+        "http://127.0.0.1:8011"
+      ]
+    },
+    {
+      "toy_opponent": "space",
+      "seed": 9001,
+      "swapped": true,
+      "exit_code": 0,
+      "result": {
+        "winnerId": "a2fa0baf-756b-446d-a70f-3771b9314e90",
+        "winnerName": "Candidate",
+        "isDraw": false
+      },
+      "last_turn": 197,
+      "seconds": 3.58,
+      "engine_error_lines": [],
+      "command": [
+        "/workspace/scratch/f289590f035f/official-rules-bin/battlesnake",
+        "play",
+        "--width",
+        "11",
+        "--height",
+        "11",
+        "--gametype",
+        "standard",
+        "--map",
+        "standard",
+        "--timeout",
+        "500",
+        "--seed",
+        "9001",
+        "--output",
+        "/workspace/scratch/f289590f035f/official-game-final-1.jsonl",
+        "--name",
+        "Toy-space",
+        "--url",
+        "http://127.0.0.1:8011",
+        "--name",
+        "Candidate",
+        "--url",
+        "http://127.0.0.1:8010"
+      ]
+    },
+    {
+      "toy_opponent": "aggressive",
+      "seed": 9002,
+      "swapped": false,
+      "exit_code": 0,
+      "result": {
+        "winnerId": "5558d7ab-46ad-4066-a89c-17b72c9e98da",
+        "winnerName": "Candidate",
+        "isDraw": false
+      },
+      "last_turn": 173,
+      "seconds": 3.679,
+      "engine_error_lines": [],
+      "command": [
+        "/workspace/scratch/f289590f035f/official-rules-bin/battlesnake",
+        "play",
+        "--width",
+        "11",
+        "--height",
+        "11",
+        "--gametype",
+        "standard",
+        "--map",
+        "standard",
+        "--timeout",
+        "500",
+        "--seed",
+        "9002",
+        "--output",
+        "/workspace/scratch/f289590f035f/official-game-final-2.jsonl",
+        "--name",
+        "Candidate",
+        "--url",
+        "http://127.0.0.1:8010",
+        "--name",
+        "Toy-aggressive",
+        "--url",
+        "http://127.0.0.1:8011"
+      ]
+    },
+    {
+      "toy_opponent": "aggressive",
+      "seed": 9002,
+      "swapped": true,
+      "exit_code": 0,
+      "result": {
+        "winnerId": "884a7afd-9c5f-4dfa-9b0c-9ee480efac5e",
+        "winnerName": "Candidate",
+        "isDraw": false
+      },
+      "last_turn": 212,
+      "seconds": 4.482,
+      "engine_error_lines": [],
+      "command": [
+        "/workspace/scratch/f289590f035f/official-rules-bin/battlesnake",
+        "play",
+        "--width",
+        "11",
+        "--height",
+        "11",
+        "--gametype",
+        "standard",
+        "--map",
+        "standard",
+        "--timeout",
+        "500",
+        "--seed",
+        "9002",
+        "--output",
+        "/workspace/scratch/f289590f035f/official-game-final-3.jsonl",
+        "--name",
+        "Toy-aggressive",
+        "--url",
+        "http://127.0.0.1:8011",
+        "--name",
+        "Candidate",
+        "--url",
+        "http://127.0.0.1:8010"
+      ]
+    }
+  ],
+  "candidate_engine_latency": {
+    "count": 758,
+    "p95_ms": 31.0,
+    "max_ms": 33.0
+  },
+  "differential_simulator_check": {
+    "nonterminal_transitions": 754,
+    "differences": [],
+    "compared": "surviving snake IDs, body coordinates and health",
+    "not_compared": "future random food spawning; terminal transitions with disappearing snakes"
+  },
+  "limitations": [
+    "Toy opponents are original simple baselines, not the four course reference snakes.",
+    "Local HTTP test does not measure remote hosting latency or Arena ranking.",
+    "Four games are a smoke test, not a statistically reliable strength estimate."
+  ]
+}

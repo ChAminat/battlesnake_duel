@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-27",
+  "python": "3.12.14",
+  "server": "gunicorn 27.0.1",
+  "cpu_affinity": [
+    0
+  ],
+  "workers": 1,
+  "threads": 4,
+  "move_budget_ms": 60,
+  "max_depth": 3,
+  "concurrent_clients": 4,
+  "requests": 24,
+  "mean_ms": 95.604,
+  "p95_ms": 131.754,
+  "max_ms": 152.884,
+  "responses_at_or_above_500_ms": 0,
+  "scope": "Loopback HTTP on one sample position, one pinned CPU; not remote hosting or Arena"
+}

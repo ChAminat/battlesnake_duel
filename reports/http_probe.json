@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:8000",
+  "version": "1.0.0",
+  "samples": 30,
+  "mean_ms": 60.738,
+  "p95_ms": 60.958,
+  "p99_ms": 60.987,
+  "max_ms": 60.987,
+  "responses_at_or_above_500_ms": 0,
+  "scope": "HTTP/API check on one sample position; not a measure of playing strength or Arena latency"
+}

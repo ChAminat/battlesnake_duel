@@ -1,0 +1,175 @@
+{
+  "kind": "diagnostic_local_league_not_official_arena",
+  "limitations": [
+    "Uses our simulator and our food spawn implementation.",
+    "Opponents are original simple baselines, not Novice/Apprentice/Journeyman/Expert.",
+    "No HTTP transport, hosting latency or Arena ranking is measured.",
+    "Unfinished matches are listed separately; small samples do not prove strength.",
+    "Time-budgeted search can vary under CPU contention despite fixed seeds."
+  ],
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "single_process_sequential": true,
+  "cpu_affinity": [
+    1
+  ],
+  "snake_sha256": "30dfa8cff5a09fe73605753dde1a746bf9dfb050e9a169d2b870f4b42987ac6c",
+  "settings": {
+    "games": 12,
+    "seed": 9000,
+    "max_turns": 300,
+    "budget_ms": 30.0,
+    "depth": 3,
+    "weights": null
+  },
+  "summary": {
+    "greedy_food": {
+      "win": 4,
+      "loss": 0,
+      "draw": 0,
+      "unfinished": 0,
+      "error": 0,
+      "games": 4,
+      "score_finished_only": 1.0,
+      "score_lower_bound_all_games": 1.0
+    },
+    "space": {
+      "win": 3,
+      "loss": 1,
+      "draw": 0,
+      "unfinished": 0,
+      "error": 0,
+      "games": 4,
+      "score_finished_only": 0.75,
+      "score_lower_bound_all_games": 0.75
+    },
+    "aggressive": {
+      "win": 4,
+      "loss": 0,
+      "draw": 0,
+      "unfinished": 0,
+      "error": 0,
+      "games": 4,
+      "score_finished_only": 1.0,
+      "score_lower_bound_all_games": 1.0
+    },
+    "total": {
+      "win": 11,
+      "loss": 1,
+      "draw": 0,
+      "unfinished": 0,
+      "error": 0,
+      "games": 12,
+      "score_finished_only": 0.9167,
+      "score_lower_bound_all_games": 0.9167
+    }
+  },
+  "timing": {
+    "move_count": 1476,
+    "wall_p50_ms": 19.347,
+    "wall_p95_ms": 30.144,
+    "wall_p99_ms": 30.194,
+    "wall_max_ms": 30.506,
+    "cpu_p95_ms": 30.14,
+    "responses_over_500ms": 0,
+    "benchmark_seconds": 27.734
+  },
+  "games": [
+    {
+      "opponent": "greedy_food",
+      "seed": 9000,
+      "swapped": false,
+      "outcome": "win",
+      "turns": 45,
+      "errors": []
+    },
+    {
+      "opponent": "greedy_food",
+      "seed": 9000,
+      "swapped": true,
+      "outcome": "win",
+      "turns": 9,
+      "errors": []
+    },
+    {
+      "opponent": "space",
+      "seed": 9000,
+      "swapped": false,
+      "outcome": "win",
+      "turns": 106,
+      "errors": []
+    },
+    {
+      "opponent": "space",
+      "seed": 9000,
+      "swapped": true,
+      "outcome": "win",
+      "turns": 165,
+      "errors": []
+    },
+    {
+      "opponent": "aggressive",
+      "seed": 9000,
+      "swapped": false,
+      "outcome": "win",
+      "turns": 168,
+      "errors": []
+    },
+    {
+      "opponent": "aggressive",
+      "seed": 9000,
+      "swapped": true,
+      "outcome": "win",
+      "turns": 125,
+      "errors": []
+    },
+    {
+      "opponent": "greedy_food",
+      "seed": 9001,
+      "swapped": false,
+      "outcome": "win",
+      "turns": 54,
+      "errors": []
+    },
+    {
+      "opponent": "greedy_food",
+      "seed": 9001,
+      "swapped": true,
+      "outcome": "win",
+      "turns": 93,
+      "errors": []
+    },
+    {
+      "opponent": "space",
+      "seed": 9001,
+      "swapped": false,
+      "outcome": "loss",
+      "turns": 257,
+      "errors": []
+    },
+    {
+      "opponent": "space",
+      "seed": 9001,
+      "swapped": true,
+      "outcome": "win",
+      "turns": 83,
+      "errors": []
+    },
+    {
+      "opponent": "aggressive",
+      "seed": 9001,
+      "swapped": false,
+      "outcome": "win",
+      "turns": 140,
+      "errors": []
+    },
+    {
+      "opponent": "aggressive",
+      "seed": 9001,
+      "swapped": true,
+      "outcome": "win",
+      "turns": 231,
+      "errors": []
+    }
+  ]
+}
