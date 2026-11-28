@@ -1005,7 +1005,7 @@ def _fast_without_tail(body: tuple[int, ...], mask: int) -> int:
     return mask if body[-1] in body[:-1] else mask & ~(1 << body[-1])
 
 
-def _fast_score(context: _FastContext, position: _FastPosition, weights: dict) -> float:
+def _fast_score(context: _FastContext, position: _FastPosition, weights: dict, *, details=False):
     if not position.ours:
         return -WIN if position.theirs else 0.0
     if not position.theirs:
@@ -1069,11 +1069,21 @@ def _fast_score(context: _FastContext, position: _FastPosition, weights: dict) -
     ac = abs(a[0] % context.width - (context.width - 1) / 2) + abs(a[0] // context.width - (context.height - 1) / 2)
     bc = abs(b[0] % context.width - (context.width - 1) / 2) + abs(b[0] // context.width - (context.height - 1) / 2)
     score -= weights['center'] * (ac - bc)
-    return max(-WIN / 2, min(WIN / 2, score))
+    score = max(-WIN / 2, min(WIN / 2, score))
+    if details:
+        food_count = max(1, position.food.bit_count())
+        return score, {'our_area': aa, 'enemy_area': ba,
+                       'our_territory': at, 'enemy_territory': bt,
+                       'our_mobility': amob, 'enemy_mobility': bmob,
+                       'our_owned_food': (owned_a & position.food).bit_count() / food_count,
+                       'enemy_owned_food': (owned_b & position.food).bit_count() / food_count}
+    return score
 
 
-def choose_move_with_info(payload: dict, *, budget_ms: float = 30.0,
-                          max_depth: int = 6, weights: dict | None = None) -> tuple[str, dict]:
+def _v5_choose_move_with_info(payload: dict, *, budget_ms: float = 30.0,
+                          max_depth: int = 6, weights: dict | None = None,
+                          _live_offset: float = 0.0, _depth_cap: int = 6,
+                          _root_hook=None, _reserve_ms: float = 0.0) -> tuple[str, dict]:
     """v5: exact simultaneous compact Duels search with complete iterations.
 
     max_depth is the actual cap in simultaneous turns. Production candidate
@@ -1096,8 +1106,9 @@ def choose_move_with_info(payload: dict, *, budget_ms: float = 30.0,
     budget_ms = max(0.0, min(float(budget_ms), 350.0))
     timeout = max(1.0, float(game.get('timeout', 500)))
     budget_ms = min(budget_ms, max(0.0, timeout - 100.0))
-    max_depth = max(1, min(int(max_depth), 6))
-    deadline = started + budget_ms / 1000
+    max_depth = max(1, min(int(max_depth), _depth_cap))
+    final_deadline = started + budget_ms / 1000
+    deadline = final_deadline - max(0.0, min(_reserve_ms, budget_ms)) / 1000
     context, root = _fast_encode_state(state, you_id)
     directions = tuple(DIRECTIONS)
     nodes = 0
@@ -1125,7 +1136,7 @@ def choose_move_with_info(payload: dict, *, budget_ms: float = 30.0,
             return value
         value = eval_cache.get(position)
         if value is None:
-            value = _fast_score(context, position, w)
+            value = max(-WIN / 2, min(WIN / 2, _fast_score(context, position, w) + _live_offset))
             eval_cache[position] = value
         return value
 
@@ -1279,6 +1290,18 @@ def choose_move_with_info(payload: dict, *, budget_ms: float = 30.0,
             if complete and eligible:
                 chosen = alternative
                 losing_tiebreak['used'] = chosen != fast_chosen
+    hook_info = {}
+    if _root_hook is not None:
+        deadline = final_deadline
+        try:
+            chosen, hook_info = _root_hook(
+                context=context, root=root, children=children, ours=aa, theirs=bb,
+                chosen=chosen, minimax_chosen=fast_chosen, minimax_score=fast_score,
+                completed_values=completed_values, replies=completed_reply,
+                depth=completed_depth, deadline=deadline, search=search,
+                evaluate=evaluation, table=table)
+        except _SearchTimeout:
+            hook_info = {'refinement_interrupted': True}
     move = directions[chosen]
     return move, {
         'strategy_version': '5.0.0-candidate1',
@@ -1293,4 +1316,14 @@ def choose_move_with_info(payload: dict, *, budget_ms: float = 30.0,
         'survival': {}, 'robust_safety': {}, 'baseline_move': directions[max(values, key=values.get)],
         'elapsed_ms': (perf_counter() - started) * 1000,
         'model_scope': 'simultaneous_maximin_current_food_no_future_spawns',
+        **hook_info,
     }
+
+
+def choose_move_with_info(payload: dict, *, budget_ms: float = 30.0,
+                          max_depth: int = 6, weights: dict | None = None) -> tuple[str, dict]:
+    """Current v6 entry point; older engines remain explicit regression baselines."""
+    import sys
+    from duel import choose
+    return choose(payload, engine=sys.modules[__name__], budget_ms=budget_ms,
+                  max_depth=max_depth, weights=weights)
