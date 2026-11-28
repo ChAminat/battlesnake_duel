@@ -5,17 +5,22 @@ server is for development; use the supplied Gunicorn configuration in production
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import math
 import os
 import time
+from pathlib import Path
 from socketserver import ThreadingMixIn
 from wsgiref.simple_server import WSGIServer, make_server
 
 from snake import choose_move_with_info
+import snake as strategy_module
+import secondary
 
-VERSION = "2.1.0"
+VERSION = "5.0.0"
+STRATEGY_SHA256 = hashlib.sha256(Path(strategy_module.__file__).read_bytes()).hexdigest()
 MAX_BODY_BYTES = 1_048_576
 LOG = logging.getLogger("battlesnake")
 
@@ -28,6 +33,14 @@ def env_number(name: str, default: float, minimum: float, maximum: float) -> flo
         return max(minimum, min(maximum, value))
     except (TypeError, ValueError):
         return default
+
+
+def search_settings() -> dict:
+    """Configured limits, shared by the move handler and diagnostic endpoint."""
+    return {
+        "move_budget_ms": env_number("MOVE_BUDGET_MS", 30.0, 5.0, 200.0),
+        "max_depth": int(env_number("MAX_DEPTH", 6, 1, 6)),
+    }
 
 
 def read_payload(environ: dict) -> dict:
@@ -68,7 +81,10 @@ def app(environ, start_response):
             details["author"] = author
         return reply(start_response, "200 OK", details)
     if method == "GET" and path == "/healthz":
-        return reply(start_response, "200 OK", {"status": "ok", "version": VERSION})
+        return reply(start_response, "200 OK", {
+            "status": "ok", "version": VERSION, "search": search_settings(),
+            "strategy_sha256": STRATEGY_SHA256,
+        })
     if method != "POST" or path not in {"/start", "/move", "/end"}:
         return reply(start_response, "404 Not Found", {"error": "Unknown endpoint"})
     try:
@@ -83,8 +99,9 @@ def app(environ, start_response):
         return reply(start_response, "200 OK", {})
 
     started = time.perf_counter()
-    budget = env_number("MOVE_BUDGET_MS", 30.0, 5.0, 200.0)
-    depth = int(env_number("MAX_DEPTH", 2, 1, 5))
+    configured = search_settings()
+    budget = configured["move_budget_ms"]
+    depth = configured["max_depth"]
     game = data.get("game")
     if isinstance(game, dict):
         try:
@@ -94,7 +111,10 @@ def app(environ, start_response):
         except (TypeError, ValueError):
             pass
     try:
-        move, info = choose_move_with_info(data, budget_ms=budget, max_depth=depth)
+        if secondary.handles(data):
+            move, info = secondary.choose_move_with_info(data, budget_ms=budget, max_depth=depth)
+        else:
+            move, info = choose_move_with_info(data, budget_ms=budget, max_depth=depth)
     except (KeyError, TypeError, ValueError, IndexError):
         LOG.warning("Invalid game state", exc_info=True)
         return reply(start_response, "400 Bad Request", {"error": "Invalid game state"})
