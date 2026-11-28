@@ -15,7 +15,7 @@ from wsgiref.simple_server import WSGIServer, make_server
 
 from snake import choose_move_with_info
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 MAX_BODY_BYTES = 1_048_576
 LOG = logging.getLogger("battlesnake")
 
