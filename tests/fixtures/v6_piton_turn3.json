@@ -1,0 +1,115 @@
+{
+  "source": {
+    "game_url": "https://arena.battlesnake.com/games/66fcfa39-13ed-4518-800a-bfdff48cd2a6",
+    "turn": 3,
+    "frames_sha256": "c089f90f306258bdaedfb08561e8eb562d14bd057feaae955374e3c3c4a6ddd8"
+  },
+  "payload": {
+    "game": {
+      "id": "66fcfa39-13ed-4518-800a-bfdff48cd2a6",
+      "timeout": 500,
+      "map": "standard",
+      "ruleset": {
+        "name": "standard",
+        "version": "fixture",
+        "settings": {
+          "hazardDamagePerTurn": 0
+        }
+      }
+    },
+    "turn": 3,
+    "you": {
+      "id": "e873110c-1a86-4944-b3c7-9eafabebddcc",
+      "name": "buttle_snake_chil",
+      "health": 97,
+      "body": [
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 7,
+          "y": 5
+        },
+        {
+          "x": 8,
+          "y": 5
+        }
+      ],
+      "head": {
+        "x": 6,
+        "y": 5
+      },
+      "length": 3
+    },
+    "board": {
+      "width": 11,
+      "height": 11,
+      "food": [
+        {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 10,
+          "y": 6
+        },
+        {
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "hazards": [],
+      "snakes": [
+        {
+          "id": "86324c9d-4cd4-4a11-88e7-f6a34c028a2c",
+          "name": "PITON Hunt",
+          "health": 97,
+          "body": [
+            {
+              "x": 4,
+              "y": 5
+            },
+            {
+              "x": 3,
+              "y": 5
+            },
+            {
+              "x": 2,
+              "y": 5
+            }
+          ],
+          "head": {
+            "x": 4,
+            "y": 5
+          },
+          "length": 3
+        },
+        {
+          "id": "e873110c-1a86-4944-b3c7-9eafabebddcc",
+          "name": "buttle_snake_chil",
+          "health": 97,
+          "body": [
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 7,
+              "y": 5
+            },
+            {
+              "x": 8,
+              "y": 5
+            }
+          ],
+          "head": {
+            "x": 6,
+            "y": 5
+          },
+          "length": 3
+        }
+      ]
+    }
+  }
+}

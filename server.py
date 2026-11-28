@@ -18,9 +18,17 @@ from wsgiref.simple_server import WSGIServer, make_server
 from snake import choose_move_with_info
 import snake as strategy_module
 import secondary
+from native_search import native_info
 
-VERSION = "5.0.0"
+VERSION = "6.2.0"
 STRATEGY_SHA256 = hashlib.sha256(Path(strategy_module.__file__).read_bytes()).hexdigest()
+RUNTIME_MANIFEST = {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+                    for name in ('snake.py', 'duel.py', 'attacks.py', 'escape.py',
+                                 'matrix_game.py', 'opponent_model.py', 'secondary.py',
+                                  'server.py', 'gunicorn.conf.py', 'native_search.py',
+                                  'build_native.py', 'native_search.cpp', 'native_search.h')}
+RUNTIME_BUNDLE_SHA256 = hashlib.sha256(json.dumps(
+    RUNTIME_MANIFEST, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 MAX_BODY_BYTES = 1_048_576
 LOG = logging.getLogger("battlesnake")
 
@@ -38,8 +46,8 @@ def env_number(name: str, default: float, minimum: float, maximum: float) -> flo
 def search_settings() -> dict:
     """Configured limits, shared by the move handler and diagnostic endpoint."""
     return {
-        "move_budget_ms": env_number("MOVE_BUDGET_MS", 30.0, 5.0, 200.0),
-        "max_depth": int(env_number("MAX_DEPTH", 6, 1, 6)),
+        "move_budget_ms": env_number("MOVE_BUDGET_MS", 80.0, 5.0, 200.0),
+        "max_depth": int(env_number("MAX_DEPTH", 10, 1, 12)),
     }
 
 
@@ -84,6 +92,9 @@ def app(environ, start_response):
         return reply(start_response, "200 OK", {
             "status": "ok", "version": VERSION, "search": search_settings(),
             "strategy_sha256": STRATEGY_SHA256,
+            "runtime_manifest": RUNTIME_MANIFEST,
+            "runtime_bundle_sha256": RUNTIME_BUNDLE_SHA256,
+            "native": native_info(),
         })
     if method != "POST" or path not in {"/start", "/move", "/end"}:
         return reply(start_response, "404 Not Found", {"error": "Unknown endpoint"})
@@ -123,7 +134,8 @@ def app(environ, start_response):
         LOG.exception("Unexpected move error")
         move, info = "up", {"fallback": "unexpected-error"}
     elapsed_ms = (time.perf_counter() - started) * 1000.0
-    LOG.debug("turn=%s move=%s ms=%.2f search=%s", data.get("turn"), move, elapsed_ms, info)
+    LOG.debug("game=%s turn=%s move=%s ms=%.2f search=%s",
+              data.get("game", {}).get("id"), data.get("turn"), move, elapsed_ms, info)
     if elapsed_ms >= 250:
         LOG.warning("Slow move: %.2f ms, turn=%s", elapsed_ms, data.get("turn"))
     return reply(start_response, "200 OK", {"move": move})

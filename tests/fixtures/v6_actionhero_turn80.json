@@ -1,0 +1,195 @@
+{
+  "source": {
+    "game_url": "https://arena.battlesnake.com/games/e35dd371-c5d0-47f0-88d3-e0b089324ffe",
+    "turn": 80,
+    "frames_sha256": "877a1ccb140e961eff14fc3fda6715a4e47754ebe1443828cb66638e79124529"
+  },
+  "payload": {
+    "game": {
+      "id": "e35dd371-c5d0-47f0-88d3-e0b089324ffe",
+      "timeout": 500,
+      "map": "standard",
+      "ruleset": {
+        "name": "standard",
+        "version": "fixture",
+        "settings": {
+          "hazardDamagePerTurn": 0
+        }
+      }
+    },
+    "turn": 80,
+    "you": {
+      "id": "55bc89d9-65fd-4200-8839-d57dd0fc1582",
+      "name": "buttle_snake_chil",
+      "health": 84,
+      "body": [
+        {
+          "x": 9,
+          "y": 1
+        },
+        {
+          "x": 8,
+          "y": 1
+        },
+        {
+          "x": 7,
+          "y": 1
+        },
+        {
+          "x": 6,
+          "y": 1
+        },
+        {
+          "x": 5,
+          "y": 1
+        },
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "head": {
+        "x": 9,
+        "y": 1
+      },
+      "length": 10
+    },
+    "board": {
+      "width": 11,
+      "height": 11,
+      "food": [
+        {
+          "x": 6,
+          "y": 8
+        },
+        {
+          "x": 8,
+          "y": 8
+        },
+        {
+          "x": 6,
+          "y": 7
+        },
+        {
+          "x": 3,
+          "y": 7
+        }
+      ],
+      "hazards": [],
+      "snakes": [
+        {
+          "id": "55bc89d9-65fd-4200-8839-d57dd0fc1582",
+          "name": "buttle_snake_chil",
+          "health": 84,
+          "body": [
+            {
+              "x": 9,
+              "y": 1
+            },
+            {
+              "x": 8,
+              "y": 1
+            },
+            {
+              "x": 7,
+              "y": 1
+            },
+            {
+              "x": 6,
+              "y": 1
+            },
+            {
+              "x": 5,
+              "y": 1
+            },
+            {
+              "x": 5,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 3
+            }
+          ],
+          "head": {
+            "x": 9,
+            "y": 1
+          },
+          "length": 10
+        },
+        {
+          "id": "ee6c297d-47bc-402c-b70b-6fa44b79c6c9",
+          "name": "ActionHero",
+          "health": 91,
+          "body": [
+            {
+              "x": 10,
+              "y": 0
+            },
+            {
+              "x": 9,
+              "y": 0
+            },
+            {
+              "x": 8,
+              "y": 0
+            },
+            {
+              "x": 7,
+              "y": 0
+            },
+            {
+              "x": 6,
+              "y": 0
+            },
+            {
+              "x": 5,
+              "y": 0
+            },
+            {
+              "x": 4,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 0
+            }
+          ],
+          "head": {
+            "x": 10,
+            "y": 0
+          },
+          "length": 8
+        }
+      ]
+    }
+  }
+}

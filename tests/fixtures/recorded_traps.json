@@ -1,0 +1,2983 @@
+{
+  "scope": "Recorded opponent actions and food appearances; not an adaptive opponent or proof of match victory.",
+  "cases": [
+    {
+      "source_url": "https://arena.battlesnake.com/games/7e5caeb3-03fc-45c4-b786-5f57842457fe",
+      "start_turn": 290,
+      "end_turn": 303,
+      "payload": {
+        "game": {
+          "id": "7e5caeb3-03fc-45c4-b786-5f57842457fe",
+          "ruleset": {
+            "name": "standard",
+            "version": "v1.0.0",
+            "settings": {
+              "foodSpawnChance": 15,
+              "minimumFood": 1,
+              "hazardDamagePerTurn": 15,
+              "hazardMap": "",
+              "hazardMapAuthor": "",
+              "royale": {
+                "shrinkEveryNTurns": 0
+              },
+              "squad": {
+                "allowBodyCollisions": false,
+                "sharedElimination": false,
+                "sharedHealth": false,
+                "sharedLength": false
+              }
+            }
+          },
+          "timeout": 500,
+          "map": "standard",
+          "source": "custom"
+        },
+        "turn": 290,
+        "board": {
+          "width": 11,
+          "height": 11,
+          "snakes": [
+            {
+              "id": "0dc49e5a-41b5-491b-84d1-41d23d097671",
+              "name": "novice",
+              "health": 76,
+              "body": [
+                {
+                  "x": 4,
+                  "y": 6
+                },
+                {
+                  "x": 4,
+                  "y": 7
+                },
+                {
+                  "x": 4,
+                  "y": 8
+                },
+                {
+                  "x": 4,
+                  "y": 9
+                },
+                {
+                  "x": 5,
+                  "y": 9
+                },
+                {
+                  "x": 6,
+                  "y": 9
+                },
+                {
+                  "x": 6,
+                  "y": 8
+                },
+                {
+                  "x": 5,
+                  "y": 8
+                },
+                {
+                  "x": 5,
+                  "y": 7
+                },
+                {
+                  "x": 5,
+                  "y": 6
+                },
+                {
+                  "x": 6,
+                  "y": 6
+                },
+                {
+                  "x": 7,
+                  "y": 6
+                },
+                {
+                  "x": 8,
+                  "y": 6
+                },
+                {
+                  "x": 8,
+                  "y": 5
+                },
+                {
+                  "x": 8,
+                  "y": 4
+                },
+                {
+                  "x": 8,
+                  "y": 3
+                },
+                {
+                  "x": 8,
+                  "y": 2
+                },
+                {
+                  "x": 7,
+                  "y": 2
+                },
+                {
+                  "x": 7,
+                  "y": 3
+                },
+                {
+                  "x": 6,
+                  "y": 3
+                },
+                {
+                  "x": 6,
+                  "y": 2
+                },
+                {
+                  "x": 6,
+                  "y": 1
+                },
+                {
+                  "x": 5,
+                  "y": 1
+                },
+                {
+                  "x": 5,
+                  "y": 2
+                },
+                {
+                  "x": 5,
+                  "y": 3
+                },
+                {
+                  "x": 5,
+                  "y": 4
+                },
+                {
+                  "x": 6,
+                  "y": 4
+                },
+                {
+                  "x": 7,
+                  "y": 4
+                },
+                {
+                  "x": 7,
+                  "y": 5
+                }
+              ],
+              "head": {
+                "x": 4,
+                "y": 6
+              },
+              "length": 29,
+              "latency": "45",
+              "shout": "",
+              "squad": ""
+            },
+            {
+              "id": "79970e69-4aa1-4ba8-a521-ac8d352902df",
+              "name": "buttle_snake_chil",
+              "health": 95,
+              "body": [
+                {
+                  "x": 1,
+                  "y": 5
+                },
+                {
+                  "x": 0,
+                  "y": 5
+                },
+                {
+                  "x": 0,
+                  "y": 6
+                },
+                {
+                  "x": 0,
+                  "y": 7
+                },
+                {
+                  "x": 0,
+                  "y": 8
+                },
+                {
+                  "x": 0,
+                  "y": 9
+                },
+                {
+                  "x": 1,
+                  "y": 9
+                },
+                {
+                  "x": 2,
+                  "y": 9
+                },
+                {
+                  "x": 3,
+                  "y": 9
+                },
+                {
+                  "x": 3,
+                  "y": 8
+                },
+                {
+                  "x": 2,
+                  "y": 8
+                },
+                {
+                  "x": 1,
+                  "y": 8
+                },
+                {
+                  "x": 1,
+                  "y": 7
+                },
+                {
+                  "x": 1,
+                  "y": 6
+                }
+              ],
+              "head": {
+                "x": 1,
+                "y": 5
+              },
+              "length": 14,
+              "latency": "85",
+              "shout": "",
+              "squad": ""
+            }
+          ],
+          "food": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 4,
+              "y": 0
+            },
+            {
+              "x": 6,
+              "y": 0
+            }
+          ],
+          "hazards": []
+        },
+        "you": {
+          "id": "79970e69-4aa1-4ba8-a521-ac8d352902df",
+          "name": "buttle_snake_chil",
+          "health": 95,
+          "body": [
+            {
+              "x": 1,
+              "y": 5
+            },
+            {
+              "x": 0,
+              "y": 5
+            },
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 7
+            },
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 0,
+              "y": 9
+            },
+            {
+              "x": 1,
+              "y": 9
+            },
+            {
+              "x": 2,
+              "y": 9
+            },
+            {
+              "x": 3,
+              "y": 9
+            },
+            {
+              "x": 3,
+              "y": 8
+            },
+            {
+              "x": 2,
+              "y": 8
+            },
+            {
+              "x": 1,
+              "y": 8
+            },
+            {
+              "x": 1,
+              "y": 7
+            },
+            {
+              "x": 1,
+              "y": 6
+            }
+          ],
+          "head": {
+            "x": 1,
+            "y": 5
+          },
+          "length": 14,
+          "latency": "85",
+          "shout": "",
+          "squad": ""
+        }
+      },
+      "continuation": [
+        {
+          "turn": 290,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 291,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 292,
+          "opponent_move": "left",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 293,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 294,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 295,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 296,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 297,
+          "opponent_move": "right",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 298,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 299,
+          "opponent_move": "up",
+          "food_appearing_after": [
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "turn": 300,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 301,
+          "opponent_move": "right",
+          "food_appearing_after": [
+            [
+              9,
+              1
+            ]
+          ]
+        },
+        {
+          "turn": 302,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        }
+      ]
+    },
+    {
+      "source_url": "https://arena.battlesnake.com/games/7e5caeb3-03fc-45c4-b786-5f57842457fe",
+      "start_turn": 293,
+      "end_turn": 303,
+      "payload": {
+        "game": {
+          "id": "7e5caeb3-03fc-45c4-b786-5f57842457fe",
+          "ruleset": {
+            "name": "standard",
+            "version": "v1.0.0",
+            "settings": {
+              "foodSpawnChance": 15,
+              "minimumFood": 1,
+              "hazardDamagePerTurn": 15,
+              "hazardMap": "",
+              "hazardMapAuthor": "",
+              "royale": {
+                "shrinkEveryNTurns": 0
+              },
+              "squad": {
+                "allowBodyCollisions": false,
+                "sharedElimination": false,
+                "sharedHealth": false,
+                "sharedLength": false
+              }
+            }
+          },
+          "timeout": 500,
+          "map": "standard",
+          "source": "custom"
+        },
+        "turn": 293,
+        "board": {
+          "width": 11,
+          "height": 11,
+          "snakes": [
+            {
+              "id": "0dc49e5a-41b5-491b-84d1-41d23d097671",
+              "name": "novice",
+              "health": 73,
+              "body": [
+                {
+                  "x": 3,
+                  "y": 4
+                },
+                {
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "x": 4,
+                  "y": 5
+                },
+                {
+                  "x": 4,
+                  "y": 6
+                },
+                {
+                  "x": 4,
+                  "y": 7
+                },
+                {
+                  "x": 4,
+                  "y": 8
+                },
+                {
+                  "x": 4,
+                  "y": 9
+                },
+                {
+                  "x": 5,
+                  "y": 9
+                },
+                {
+                  "x": 6,
+                  "y": 9
+                },
+                {
+                  "x": 6,
+                  "y": 8
+                },
+                {
+                  "x": 5,
+                  "y": 8
+                },
+                {
+                  "x": 5,
+                  "y": 7
+                },
+                {
+                  "x": 5,
+                  "y": 6
+                },
+                {
+                  "x": 6,
+                  "y": 6
+                },
+                {
+                  "x": 7,
+                  "y": 6
+                },
+                {
+                  "x": 8,
+                  "y": 6
+                },
+                {
+                  "x": 8,
+                  "y": 5
+                },
+                {
+                  "x": 8,
+                  "y": 4
+                },
+                {
+                  "x": 8,
+                  "y": 3
+                },
+                {
+                  "x": 8,
+                  "y": 2
+                },
+                {
+                  "x": 7,
+                  "y": 2
+                },
+                {
+                  "x": 7,
+                  "y": 3
+                },
+                {
+                  "x": 6,
+                  "y": 3
+                },
+                {
+                  "x": 6,
+                  "y": 2
+                },
+                {
+                  "x": 6,
+                  "y": 1
+                },
+                {
+                  "x": 5,
+                  "y": 1
+                },
+                {
+                  "x": 5,
+                  "y": 2
+                },
+                {
+                  "x": 5,
+                  "y": 3
+                },
+                {
+                  "x": 5,
+                  "y": 4
+                }
+              ],
+              "head": {
+                "x": 3,
+                "y": 4
+              },
+              "length": 29,
+              "latency": "49",
+              "shout": "",
+              "squad": ""
+            },
+            {
+              "id": "79970e69-4aa1-4ba8-a521-ac8d352902df",
+              "name": "buttle_snake_chil",
+              "health": 92,
+              "body": [
+                {
+                  "x": 1,
+                  "y": 2
+                },
+                {
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "x": 1,
+                  "y": 4
+                },
+                {
+                  "x": 1,
+                  "y": 5
+                },
+                {
+                  "x": 0,
+                  "y": 5
+                },
+                {
+                  "x": 0,
+                  "y": 6
+                },
+                {
+                  "x": 0,
+                  "y": 7
+                },
+                {
+                  "x": 0,
+                  "y": 8
+                },
+                {
+                  "x": 0,
+                  "y": 9
+                },
+                {
+                  "x": 1,
+                  "y": 9
+                },
+                {
+                  "x": 2,
+                  "y": 9
+                },
+                {
+                  "x": 3,
+                  "y": 9
+                },
+                {
+                  "x": 3,
+                  "y": 8
+                },
+                {
+                  "x": 2,
+                  "y": 8
+                }
+              ],
+              "head": {
+                "x": 1,
+                "y": 2
+              },
+              "length": 14,
+              "latency": "143",
+              "shout": "",
+              "squad": ""
+            }
+          ],
+          "food": [
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 4,
+              "y": 0
+            },
+            {
+              "x": 6,
+              "y": 0
+            }
+          ],
+          "hazards": []
+        },
+        "you": {
+          "id": "79970e69-4aa1-4ba8-a521-ac8d352902df",
+          "name": "buttle_snake_chil",
+          "health": 92,
+          "body": [
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 4
+            },
+            {
+              "x": 1,
+              "y": 5
+            },
+            {
+              "x": 0,
+              "y": 5
+            },
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 7
+            },
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 0,
+              "y": 9
+            },
+            {
+              "x": 1,
+              "y": 9
+            },
+            {
+              "x": 2,
+              "y": 9
+            },
+            {
+              "x": 3,
+              "y": 9
+            },
+            {
+              "x": 3,
+              "y": 8
+            },
+            {
+              "x": 2,
+              "y": 8
+            }
+          ],
+          "head": {
+            "x": 1,
+            "y": 2
+          },
+          "length": 14,
+          "latency": "143",
+          "shout": "",
+          "squad": ""
+        }
+      },
+      "continuation": [
+        {
+          "turn": 293,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 294,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 295,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 296,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 297,
+          "opponent_move": "right",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 298,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 299,
+          "opponent_move": "up",
+          "food_appearing_after": [
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "turn": 300,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 301,
+          "opponent_move": "right",
+          "food_appearing_after": [
+            [
+              9,
+              1
+            ]
+          ]
+        },
+        {
+          "turn": 302,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        }
+      ]
+    },
+    {
+      "source_url": "https://arena.battlesnake.com/games/433b91c9-f499-4f65-864f-eb2f23f47412",
+      "start_turn": 252,
+      "end_turn": 258,
+      "payload": {
+        "game": {
+          "id": "433b91c9-f499-4f65-864f-eb2f23f47412",
+          "ruleset": {
+            "name": "standard",
+            "version": "v1.0.0",
+            "settings": {
+              "foodSpawnChance": 15,
+              "minimumFood": 1,
+              "hazardDamagePerTurn": 15,
+              "hazardMap": "",
+              "hazardMapAuthor": "",
+              "royale": {
+                "shrinkEveryNTurns": 0
+              },
+              "squad": {
+                "allowBodyCollisions": false,
+                "sharedElimination": false,
+                "sharedHealth": false,
+                "sharedLength": false
+              }
+            }
+          },
+          "timeout": 500,
+          "map": "standard",
+          "source": "custom"
+        },
+        "turn": 252,
+        "board": {
+          "width": 11,
+          "height": 11,
+          "snakes": [
+            {
+              "id": "54c96d8e-248c-486a-ac8d-f99ce6557b82",
+              "name": "buttle_snake_chil",
+              "health": 82,
+              "body": [
+                {
+                  "x": 1,
+                  "y": 5
+                },
+                {
+                  "x": 0,
+                  "y": 5
+                },
+                {
+                  "x": 0,
+                  "y": 4
+                },
+                {
+                  "x": 0,
+                  "y": 3
+                },
+                {
+                  "x": 0,
+                  "y": 2
+                },
+                {
+                  "x": 0,
+                  "y": 1
+                },
+                {
+                  "x": 1,
+                  "y": 1
+                },
+                {
+                  "x": 1,
+                  "y": 0
+                },
+                {
+                  "x": 2,
+                  "y": 0
+                },
+                {
+                  "x": 3,
+                  "y": 0
+                },
+                {
+                  "x": 3,
+                  "y": 1
+                },
+                {
+                  "x": 2,
+                  "y": 1
+                },
+                {
+                  "x": 2,
+                  "y": 2
+                },
+                {
+                  "x": 1,
+                  "y": 2
+                },
+                {
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "x": 2,
+                  "y": 3
+                },
+                {
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": 5
+                }
+              ],
+              "head": {
+                "x": 1,
+                "y": 5
+              },
+              "length": 18,
+              "latency": "90",
+              "shout": "",
+              "squad": ""
+            },
+            {
+              "id": "c63e70dc-b797-4c60-bc3e-b9e19a8aa015",
+              "name": "novice",
+              "health": 91,
+              "body": [
+                {
+                  "x": 3,
+                  "y": 7
+                },
+                {
+                  "x": 3,
+                  "y": 8
+                },
+                {
+                  "x": 3,
+                  "y": 9
+                },
+                {
+                  "x": 4,
+                  "y": 9
+                },
+                {
+                  "x": 5,
+                  "y": 9
+                },
+                {
+                  "x": 6,
+                  "y": 9
+                },
+                {
+                  "x": 7,
+                  "y": 9
+                },
+                {
+                  "x": 7,
+                  "y": 10
+                },
+                {
+                  "x": 8,
+                  "y": 10
+                },
+                {
+                  "x": 9,
+                  "y": 10
+                },
+                {
+                  "x": 10,
+                  "y": 10
+                },
+                {
+                  "x": 10,
+                  "y": 9
+                },
+                {
+                  "x": 10,
+                  "y": 8
+                },
+                {
+                  "x": 10,
+                  "y": 7
+                },
+                {
+                  "x": 9,
+                  "y": 7
+                },
+                {
+                  "x": 8,
+                  "y": 7
+                },
+                {
+                  "x": 7,
+                  "y": 7
+                },
+                {
+                  "x": 7,
+                  "y": 6
+                },
+                {
+                  "x": 6,
+                  "y": 6
+                },
+                {
+                  "x": 6,
+                  "y": 7
+                },
+                {
+                  "x": 6,
+                  "y": 8
+                },
+                {
+                  "x": 5,
+                  "y": 8
+                },
+                {
+                  "x": 4,
+                  "y": 8
+                },
+                {
+                  "x": 4,
+                  "y": 7
+                },
+                {
+                  "x": 4,
+                  "y": 6
+                }
+              ],
+              "head": {
+                "x": 3,
+                "y": 7
+              },
+              "length": 25,
+              "latency": "187",
+              "shout": "",
+              "squad": ""
+            }
+          ],
+          "food": [
+            {
+              "x": 9,
+              "y": 0
+            },
+            {
+              "x": 5,
+              "y": 2
+            },
+            {
+              "x": 6,
+              "y": 4
+            }
+          ],
+          "hazards": []
+        },
+        "you": {
+          "id": "54c96d8e-248c-486a-ac8d-f99ce6557b82",
+          "name": "buttle_snake_chil",
+          "health": 82,
+          "body": [
+            {
+              "x": 1,
+              "y": 5
+            },
+            {
+              "x": 0,
+              "y": 5
+            },
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 0,
+              "y": 3
+            },
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 1,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 4
+            },
+            {
+              "x": 2,
+              "y": 5
+            }
+          ],
+          "head": {
+            "x": 1,
+            "y": 5
+          },
+          "length": 18,
+          "latency": "90",
+          "shout": "",
+          "squad": ""
+        }
+      },
+      "continuation": [
+        {
+          "turn": 252,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 253,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 254,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 255,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 256,
+          "opponent_move": "down",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 257,
+          "opponent_move": "left",
+          "food_appearing_after": []
+        }
+      ]
+    },
+    {
+      "source_game": "4d74eacf-62f2-4db2-bb74-67c0f9d961b3",
+      "start_turn": 223,
+      "end_turn": 230,
+      "payload": {
+        "game": {
+          "id": "4d74eacf-62f2-4db2-bb74-67c0f9d961b3",
+          "ruleset": {
+            "name": "standard",
+            "version": "v1.0.0",
+            "settings": {
+              "foodSpawnChance": 15,
+              "minimumFood": 1,
+              "hazardDamagePerTurn": 15,
+              "hazardMap": "",
+              "hazardMapAuthor": "",
+              "royale": {
+                "shrinkEveryNTurns": 0
+              },
+              "squad": {
+                "allowBodyCollisions": false,
+                "sharedElimination": false,
+                "sharedHealth": false,
+                "sharedLength": false
+              }
+            }
+          },
+          "timeout": 500,
+          "map": "standard",
+          "source": "custom"
+        },
+        "turn": 223,
+        "board": {
+          "width": 11,
+          "height": 11,
+          "snakes": [
+            {
+              "id": "232a2f46-29ba-495b-9137-df0235e32ccc",
+              "name": "journeyman",
+              "health": 95,
+              "body": [
+                {
+                  "x": 5,
+                  "y": 6
+                },
+                {
+                  "x": 5,
+                  "y": 5
+                },
+                {
+                  "x": 5,
+                  "y": 4
+                },
+                {
+                  "x": 6,
+                  "y": 4
+                },
+                {
+                  "x": 7,
+                  "y": 4
+                },
+                {
+                  "x": 7,
+                  "y": 3
+                },
+                {
+                  "x": 6,
+                  "y": 3
+                },
+                {
+                  "x": 5,
+                  "y": 3
+                },
+                {
+                  "x": 4,
+                  "y": 3
+                },
+                {
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "x": 2,
+                  "y": 3
+                },
+                {
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": 5
+                },
+                {
+                  "x": 1,
+                  "y": 5
+                },
+                {
+                  "x": 1,
+                  "y": 6
+                },
+                {
+                  "x": 1,
+                  "y": 7
+                },
+                {
+                  "x": 2,
+                  "y": 7
+                },
+                {
+                  "x": 2,
+                  "y": 6
+                },
+                {
+                  "x": 3,
+                  "y": 6
+                },
+                {
+                  "x": 3,
+                  "y": 5
+                }
+              ],
+              "head": {
+                "x": 5,
+                "y": 6
+              },
+              "length": 20,
+              "latency": "183",
+              "shout": "",
+              "squad": ""
+            },
+            {
+              "id": "25ed1347-4190-48a9-b2be-367b61065e63",
+              "name": "buttle_snake_chil",
+              "health": 94,
+              "body": [
+                {
+                  "x": 5,
+                  "y": 10
+                },
+                {
+                  "x": 4,
+                  "y": 10
+                },
+                {
+                  "x": 3,
+                  "y": 10
+                },
+                {
+                  "x": 2,
+                  "y": 10
+                },
+                {
+                  "x": 1,
+                  "y": 10
+                },
+                {
+                  "x": 1,
+                  "y": 9
+                },
+                {
+                  "x": 0,
+                  "y": 9
+                },
+                {
+                  "x": 0,
+                  "y": 8
+                },
+                {
+                  "x": 1,
+                  "y": 8
+                },
+                {
+                  "x": 2,
+                  "y": 8
+                },
+                {
+                  "x": 2,
+                  "y": 9
+                },
+                {
+                  "x": 3,
+                  "y": 9
+                },
+                {
+                  "x": 4,
+                  "y": 9
+                },
+                {
+                  "x": 4,
+                  "y": 8
+                },
+                {
+                  "x": 5,
+                  "y": 8
+                },
+                {
+                  "x": 6,
+                  "y": 8
+                }
+              ],
+              "head": {
+                "x": 5,
+                "y": 10
+              },
+              "length": 16,
+              "latency": "41",
+              "shout": "",
+              "squad": ""
+            }
+          ],
+          "food": [
+            {
+              "x": 10,
+              "y": 0
+            },
+            {
+              "x": 6,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 10,
+              "y": 2
+            }
+          ],
+          "hazards": []
+        },
+        "you": {
+          "id": "25ed1347-4190-48a9-b2be-367b61065e63",
+          "name": "buttle_snake_chil",
+          "health": 94,
+          "body": [
+            {
+              "x": 5,
+              "y": 10
+            },
+            {
+              "x": 4,
+              "y": 10
+            },
+            {
+              "x": 3,
+              "y": 10
+            },
+            {
+              "x": 2,
+              "y": 10
+            },
+            {
+              "x": 1,
+              "y": 10
+            },
+            {
+              "x": 1,
+              "y": 9
+            },
+            {
+              "x": 0,
+              "y": 9
+            },
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 1,
+              "y": 8
+            },
+            {
+              "x": 2,
+              "y": 8
+            },
+            {
+              "x": 2,
+              "y": 9
+            },
+            {
+              "x": 3,
+              "y": 9
+            },
+            {
+              "x": 4,
+              "y": 9
+            },
+            {
+              "x": 4,
+              "y": 8
+            },
+            {
+              "x": 5,
+              "y": 8
+            },
+            {
+              "x": 6,
+              "y": 8
+            }
+          ],
+          "head": {
+            "x": 5,
+            "y": 10
+          },
+          "length": 16,
+          "latency": "41",
+          "shout": "",
+          "squad": ""
+        }
+      },
+      "continuation": [
+        {
+          "turn": 223,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 224,
+          "opponent_move": "right",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 225,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 226,
+          "opponent_move": "left",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 227,
+          "opponent_move": "left",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 228,
+          "opponent_move": "left",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 229,
+          "opponent_move": "left",
+          "food_appearing_after": []
+        }
+      ]
+    },
+    {
+      "source_game": "4d74eacf-62f2-4db2-bb74-67c0f9d961b3",
+      "start_turn": 225,
+      "end_turn": 230,
+      "payload": {
+        "game": {
+          "id": "4d74eacf-62f2-4db2-bb74-67c0f9d961b3",
+          "ruleset": {
+            "name": "standard",
+            "version": "v1.0.0",
+            "settings": {
+              "foodSpawnChance": 15,
+              "minimumFood": 1,
+              "hazardDamagePerTurn": 15,
+              "hazardMap": "",
+              "hazardMapAuthor": "",
+              "royale": {
+                "shrinkEveryNTurns": 0
+              },
+              "squad": {
+                "allowBodyCollisions": false,
+                "sharedElimination": false,
+                "sharedHealth": false,
+                "sharedLength": false
+              }
+            }
+          },
+          "timeout": 500,
+          "map": "standard",
+          "source": "custom"
+        },
+        "turn": 225,
+        "board": {
+          "width": 11,
+          "height": 11,
+          "snakes": [
+            {
+              "id": "232a2f46-29ba-495b-9137-df0235e32ccc",
+              "name": "journeyman",
+              "health": 93,
+              "body": [
+                {
+                  "x": 6,
+                  "y": 7
+                },
+                {
+                  "x": 5,
+                  "y": 7
+                },
+                {
+                  "x": 5,
+                  "y": 6
+                },
+                {
+                  "x": 5,
+                  "y": 5
+                },
+                {
+                  "x": 5,
+                  "y": 4
+                },
+                {
+                  "x": 6,
+                  "y": 4
+                },
+                {
+                  "x": 7,
+                  "y": 4
+                },
+                {
+                  "x": 7,
+                  "y": 3
+                },
+                {
+                  "x": 6,
+                  "y": 3
+                },
+                {
+                  "x": 5,
+                  "y": 3
+                },
+                {
+                  "x": 4,
+                  "y": 3
+                },
+                {
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "x": 2,
+                  "y": 3
+                },
+                {
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": 5
+                },
+                {
+                  "x": 1,
+                  "y": 5
+                },
+                {
+                  "x": 1,
+                  "y": 6
+                },
+                {
+                  "x": 1,
+                  "y": 7
+                },
+                {
+                  "x": 2,
+                  "y": 7
+                },
+                {
+                  "x": 2,
+                  "y": 6
+                }
+              ],
+              "head": {
+                "x": 6,
+                "y": 7
+              },
+              "length": 20,
+              "latency": "177",
+              "shout": "",
+              "squad": ""
+            },
+            {
+              "id": "25ed1347-4190-48a9-b2be-367b61065e63",
+              "name": "buttle_snake_chil",
+              "health": 92,
+              "body": [
+                {
+                  "x": 6,
+                  "y": 9
+                },
+                {
+                  "x": 6,
+                  "y": 10
+                },
+                {
+                  "x": 5,
+                  "y": 10
+                },
+                {
+                  "x": 4,
+                  "y": 10
+                },
+                {
+                  "x": 3,
+                  "y": 10
+                },
+                {
+                  "x": 2,
+                  "y": 10
+                },
+                {
+                  "x": 1,
+                  "y": 10
+                },
+                {
+                  "x": 1,
+                  "y": 9
+                },
+                {
+                  "x": 0,
+                  "y": 9
+                },
+                {
+                  "x": 0,
+                  "y": 8
+                },
+                {
+                  "x": 1,
+                  "y": 8
+                },
+                {
+                  "x": 2,
+                  "y": 8
+                },
+                {
+                  "x": 2,
+                  "y": 9
+                },
+                {
+                  "x": 3,
+                  "y": 9
+                },
+                {
+                  "x": 4,
+                  "y": 9
+                },
+                {
+                  "x": 4,
+                  "y": 8
+                }
+              ],
+              "head": {
+                "x": 6,
+                "y": 9
+              },
+              "length": 16,
+              "latency": "55",
+              "shout": "",
+              "squad": ""
+            }
+          ],
+          "food": [
+            {
+              "x": 10,
+              "y": 0
+            },
+            {
+              "x": 6,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 10,
+              "y": 2
+            }
+          ],
+          "hazards": []
+        },
+        "you": {
+          "id": "25ed1347-4190-48a9-b2be-367b61065e63",
+          "name": "buttle_snake_chil",
+          "health": 92,
+          "body": [
+            {
+              "x": 6,
+              "y": 9
+            },
+            {
+              "x": 6,
+              "y": 10
+            },
+            {
+              "x": 5,
+              "y": 10
+            },
+            {
+              "x": 4,
+              "y": 10
+            },
+            {
+              "x": 3,
+              "y": 10
+            },
+            {
+              "x": 2,
+              "y": 10
+            },
+            {
+              "x": 1,
+              "y": 10
+            },
+            {
+              "x": 1,
+              "y": 9
+            },
+            {
+              "x": 0,
+              "y": 9
+            },
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 1,
+              "y": 8
+            },
+            {
+              "x": 2,
+              "y": 8
+            },
+            {
+              "x": 2,
+              "y": 9
+            },
+            {
+              "x": 3,
+              "y": 9
+            },
+            {
+              "x": 4,
+              "y": 9
+            },
+            {
+              "x": 4,
+              "y": 8
+            }
+          ],
+          "head": {
+            "x": 6,
+            "y": 9
+          },
+          "length": 16,
+          "latency": "55",
+          "shout": "",
+          "squad": ""
+        }
+      },
+      "continuation": [
+        {
+          "turn": 225,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 226,
+          "opponent_move": "left",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 227,
+          "opponent_move": "left",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 228,
+          "opponent_move": "left",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 229,
+          "opponent_move": "left",
+          "food_appearing_after": []
+        }
+      ]
+    },
+    {
+      "source_game": "b4f680ab-8398-45ad-b0e5-90e2347e2ccc",
+      "start_turn": 172,
+      "end_turn": 185,
+      "payload": {
+        "game": {
+          "id": "b4f680ab-8398-45ad-b0e5-90e2347e2ccc",
+          "ruleset": {
+            "name": "standard",
+            "version": "v1.0.0",
+            "settings": {
+              "foodSpawnChance": 15,
+              "minimumFood": 1,
+              "hazardDamagePerTurn": 15,
+              "hazardMap": "",
+              "hazardMapAuthor": "",
+              "royale": {
+                "shrinkEveryNTurns": 0
+              },
+              "squad": {
+                "allowBodyCollisions": false,
+                "sharedElimination": false,
+                "sharedHealth": false,
+                "sharedLength": false
+              }
+            }
+          },
+          "timeout": 500,
+          "map": "standard",
+          "source": "custom"
+        },
+        "turn": 172,
+        "board": {
+          "width": 11,
+          "height": 11,
+          "snakes": [
+            {
+              "id": "693c7fc2-1e21-4035-818b-3761809262f3",
+              "name": "buttle_snake_chil",
+              "health": 89,
+              "body": [
+                {
+                  "x": 1,
+                  "y": 1
+                },
+                {
+                  "x": 2,
+                  "y": 1
+                },
+                {
+                  "x": 2,
+                  "y": 2
+                },
+                {
+                  "x": 2,
+                  "y": 3
+                },
+                {
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "x": 1,
+                  "y": 4
+                },
+                {
+                  "x": 1,
+                  "y": 5
+                },
+                {
+                  "x": 1,
+                  "y": 6
+                },
+                {
+                  "x": 1,
+                  "y": 7
+                },
+                {
+                  "x": 2,
+                  "y": 7
+                },
+                {
+                  "x": 3,
+                  "y": 7
+                },
+                {
+                  "x": 4,
+                  "y": 7
+                },
+                {
+                  "x": 4,
+                  "y": 8
+                },
+                {
+                  "x": 4,
+                  "y": 9
+                },
+                {
+                  "x": 5,
+                  "y": 9
+                },
+                {
+                  "x": 5,
+                  "y": 10
+                }
+              ],
+              "head": {
+                "x": 1,
+                "y": 1
+              },
+              "length": 16,
+              "latency": "34",
+              "shout": "",
+              "squad": ""
+            },
+            {
+              "id": "84d02b0f-5d1e-4154-9a76-cdad0111315d",
+              "name": "journeyman",
+              "health": 99,
+              "body": [
+                {
+                  "x": 4,
+                  "y": 0
+                },
+                {
+                  "x": 5,
+                  "y": 0
+                },
+                {
+                  "x": 5,
+                  "y": 1
+                },
+                {
+                  "x": 6,
+                  "y": 1
+                },
+                {
+                  "x": 6,
+                  "y": 2
+                },
+                {
+                  "x": 5,
+                  "y": 2
+                },
+                {
+                  "x": 5,
+                  "y": 3
+                },
+                {
+                  "x": 6,
+                  "y": 3
+                },
+                {
+                  "x": 6,
+                  "y": 4
+                },
+                {
+                  "x": 6,
+                  "y": 5
+                },
+                {
+                  "x": 5,
+                  "y": 5
+                },
+                {
+                  "x": 4,
+                  "y": 5
+                },
+                {
+                  "x": 3,
+                  "y": 5
+                },
+                {
+                  "x": 3,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": 5
+                },
+                {
+                  "x": 2,
+                  "y": 6
+                }
+              ],
+              "head": {
+                "x": 4,
+                "y": 0
+              },
+              "length": 17,
+              "latency": "175",
+              "shout": "",
+              "squad": ""
+            }
+          ],
+          "food": [
+            {
+              "x": 9,
+              "y": 10
+            },
+            {
+              "x": 10,
+              "y": 2
+            },
+            {
+              "x": 3,
+              "y": 10
+            }
+          ],
+          "hazards": []
+        },
+        "you": {
+          "id": "693c7fc2-1e21-4035-818b-3761809262f3",
+          "name": "buttle_snake_chil",
+          "health": 89,
+          "body": [
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 4
+            },
+            {
+              "x": 1,
+              "y": 5
+            },
+            {
+              "x": 1,
+              "y": 6
+            },
+            {
+              "x": 1,
+              "y": 7
+            },
+            {
+              "x": 2,
+              "y": 7
+            },
+            {
+              "x": 3,
+              "y": 7
+            },
+            {
+              "x": 4,
+              "y": 7
+            },
+            {
+              "x": 4,
+              "y": 8
+            },
+            {
+              "x": 4,
+              "y": 9
+            },
+            {
+              "x": 5,
+              "y": 9
+            },
+            {
+              "x": 5,
+              "y": 10
+            }
+          ],
+          "head": {
+            "x": 1,
+            "y": 1
+          },
+          "length": 16,
+          "latency": "34",
+          "shout": "",
+          "squad": ""
+        }
+      },
+      "continuation": [
+        {
+          "turn": 172,
+          "opponent_move": "left",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 173,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 174,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 175,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 176,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 177,
+          "opponent_move": "left",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 178,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 179,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 180,
+          "opponent_move": "left",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 181,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 182,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 183,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 184,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        }
+      ]
+    },
+    {
+      "source_game": "9b2f5b49-2750-4633-bec5-29e8a607a439",
+      "start_turn": 279,
+      "end_turn": 286,
+      "payload": {
+        "game": {
+          "id": "9b2f5b49-2750-4633-bec5-29e8a607a439",
+          "ruleset": {
+            "name": "standard",
+            "version": "v1.0.0",
+            "settings": {
+              "foodSpawnChance": 15,
+              "minimumFood": 1,
+              "hazardDamagePerTurn": 15,
+              "hazardMap": "",
+              "hazardMapAuthor": "",
+              "royale": {
+                "shrinkEveryNTurns": 0
+              },
+              "squad": {
+                "allowBodyCollisions": false,
+                "sharedElimination": false,
+                "sharedHealth": false,
+                "sharedLength": false
+              }
+            }
+          },
+          "timeout": 500,
+          "map": "standard",
+          "source": "custom"
+        },
+        "turn": 279,
+        "board": {
+          "width": 11,
+          "height": 11,
+          "snakes": [
+            {
+              "id": "06a6a3f0-8334-4b23-93fe-1080bf9979c4",
+              "name": "journeyman",
+              "health": 60,
+              "body": [
+                {
+                  "x": 5,
+                  "y": 2
+                },
+                {
+                  "x": 4,
+                  "y": 2
+                },
+                {
+                  "x": 3,
+                  "y": 2
+                },
+                {
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "x": 4,
+                  "y": 3
+                },
+                {
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "x": 3,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": 5
+                },
+                {
+                  "x": 3,
+                  "y": 5
+                },
+                {
+                  "x": 3,
+                  "y": 6
+                },
+                {
+                  "x": 3,
+                  "y": 7
+                },
+                {
+                  "x": 3,
+                  "y": 8
+                },
+                {
+                  "x": 4,
+                  "y": 8
+                },
+                {
+                  "x": 4,
+                  "y": 7
+                },
+                {
+                  "x": 5,
+                  "y": 7
+                },
+                {
+                  "x": 6,
+                  "y": 7
+                },
+                {
+                  "x": 6,
+                  "y": 6
+                },
+                {
+                  "x": 5,
+                  "y": 6
+                },
+                {
+                  "x": 4,
+                  "y": 6
+                },
+                {
+                  "x": 4,
+                  "y": 5
+                },
+                {
+                  "x": 5,
+                  "y": 5
+                }
+              ],
+              "head": {
+                "x": 5,
+                "y": 2
+              },
+              "length": 22,
+              "latency": "176",
+              "shout": "",
+              "squad": ""
+            },
+            {
+              "id": "80c82059-064a-488b-980a-b588829f3dee",
+              "name": "buttle_snake_chil",
+              "health": 40,
+              "body": [
+                {
+                  "x": 9,
+                  "y": 4
+                },
+                {
+                  "x": 9,
+                  "y": 5
+                },
+                {
+                  "x": 9,
+                  "y": 6
+                },
+                {
+                  "x": 9,
+                  "y": 7
+                },
+                {
+                  "x": 8,
+                  "y": 7
+                },
+                {
+                  "x": 8,
+                  "y": 8
+                },
+                {
+                  "x": 8,
+                  "y": 9
+                },
+                {
+                  "x": 7,
+                  "y": 9
+                },
+                {
+                  "x": 6,
+                  "y": 9
+                },
+                {
+                  "x": 6,
+                  "y": 10
+                },
+                {
+                  "x": 5,
+                  "y": 10
+                },
+                {
+                  "x": 4,
+                  "y": 10
+                },
+                {
+                  "x": 3,
+                  "y": 10
+                },
+                {
+                  "x": 3,
+                  "y": 9
+                },
+                {
+                  "x": 2,
+                  "y": 9
+                },
+                {
+                  "x": 2,
+                  "y": 8
+                },
+                {
+                  "x": 1,
+                  "y": 8
+                }
+              ],
+              "head": {
+                "x": 9,
+                "y": 4
+              },
+              "length": 17,
+              "latency": "54",
+              "shout": "",
+              "squad": ""
+            }
+          ],
+          "food": [
+            {
+              "x": 1,
+              "y": 10
+            },
+            {
+              "x": 7,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 10
+            },
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 9,
+              "y": 9
+            }
+          ],
+          "hazards": []
+        },
+        "you": {
+          "id": "80c82059-064a-488b-980a-b588829f3dee",
+          "name": "buttle_snake_chil",
+          "health": 40,
+          "body": [
+            {
+              "x": 9,
+              "y": 4
+            },
+            {
+              "x": 9,
+              "y": 5
+            },
+            {
+              "x": 9,
+              "y": 6
+            },
+            {
+              "x": 9,
+              "y": 7
+            },
+            {
+              "x": 8,
+              "y": 7
+            },
+            {
+              "x": 8,
+              "y": 8
+            },
+            {
+              "x": 8,
+              "y": 9
+            },
+            {
+              "x": 7,
+              "y": 9
+            },
+            {
+              "x": 6,
+              "y": 9
+            },
+            {
+              "x": 6,
+              "y": 10
+            },
+            {
+              "x": 5,
+              "y": 10
+            },
+            {
+              "x": 4,
+              "y": 10
+            },
+            {
+              "x": 3,
+              "y": 10
+            },
+            {
+              "x": 3,
+              "y": 9
+            },
+            {
+              "x": 2,
+              "y": 9
+            },
+            {
+              "x": 2,
+              "y": 8
+            },
+            {
+              "x": 1,
+              "y": 8
+            }
+          ],
+          "head": {
+            "x": 9,
+            "y": 4
+          },
+          "length": 17,
+          "latency": "54",
+          "shout": "",
+          "squad": ""
+        }
+      },
+      "continuation": [
+        {
+          "turn": 279,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 280,
+          "opponent_move": "right",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 281,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 282,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 283,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 284,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 285,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        }
+      ]
+    },
+    {
+      "source_game": "9b2f5b49-2750-4633-bec5-29e8a607a439",
+      "start_turn": 280,
+      "end_turn": 286,
+      "payload": {
+        "game": {
+          "id": "9b2f5b49-2750-4633-bec5-29e8a607a439",
+          "ruleset": {
+            "name": "standard",
+            "version": "v1.0.0",
+            "settings": {
+              "foodSpawnChance": 15,
+              "minimumFood": 1,
+              "hazardDamagePerTurn": 15,
+              "hazardMap": "",
+              "hazardMapAuthor": "",
+              "royale": {
+                "shrinkEveryNTurns": 0
+              },
+              "squad": {
+                "allowBodyCollisions": false,
+                "sharedElimination": false,
+                "sharedHealth": false,
+                "sharedLength": false
+              }
+            }
+          },
+          "timeout": 500,
+          "map": "standard",
+          "source": "custom"
+        },
+        "turn": 280,
+        "board": {
+          "height": 11,
+          "width": 11,
+          "food": [
+            {
+              "x": 1,
+              "y": 10
+            },
+            {
+              "x": 7,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 10
+            },
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 9,
+              "y": 9
+            }
+          ],
+          "snakes": [
+            {
+              "id": "06a6a3f0-8334-4b23-93fe-1080bf9979c4",
+              "name": "journeyman",
+              "health": 59,
+              "body": [
+                {
+                  "x": 5,
+                  "y": 3
+                },
+                {
+                  "x": 5,
+                  "y": 2
+                },
+                {
+                  "x": 4,
+                  "y": 2
+                },
+                {
+                  "x": 3,
+                  "y": 2
+                },
+                {
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "x": 4,
+                  "y": 3
+                },
+                {
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "x": 3,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": 4
+                },
+                {
+                  "x": 2,
+                  "y": 5
+                },
+                {
+                  "x": 3,
+                  "y": 5
+                },
+                {
+                  "x": 3,
+                  "y": 6
+                },
+                {
+                  "x": 3,
+                  "y": 7
+                },
+                {
+                  "x": 3,
+                  "y": 8
+                },
+                {
+                  "x": 4,
+                  "y": 8
+                },
+                {
+                  "x": 4,
+                  "y": 7
+                },
+                {
+                  "x": 5,
+                  "y": 7
+                },
+                {
+                  "x": 6,
+                  "y": 7
+                },
+                {
+                  "x": 6,
+                  "y": 6
+                },
+                {
+                  "x": 5,
+                  "y": 6
+                },
+                {
+                  "x": 4,
+                  "y": 6
+                },
+                {
+                  "x": 4,
+                  "y": 5
+                }
+              ],
+              "head": {
+                "x": 5,
+                "y": 3
+              },
+              "length": 22,
+              "latency": "183",
+              "shout": "",
+              "squad": "",
+              "customizations": {
+                "color": "#6e83c2",
+                "head": "default",
+                "tail": "default"
+              }
+            },
+            {
+              "id": "80c82059-064a-488b-980a-b588829f3dee",
+              "name": "buttle_snake_chil",
+              "health": 39,
+              "body": [
+                {
+                  "x": 8,
+                  "y": 4
+                },
+                {
+                  "x": 9,
+                  "y": 4
+                },
+                {
+                  "x": 9,
+                  "y": 5
+                },
+                {
+                  "x": 9,
+                  "y": 6
+                },
+                {
+                  "x": 9,
+                  "y": 7
+                },
+                {
+                  "x": 8,
+                  "y": 7
+                },
+                {
+                  "x": 8,
+                  "y": 8
+                },
+                {
+                  "x": 8,
+                  "y": 9
+                },
+                {
+                  "x": 7,
+                  "y": 9
+                },
+                {
+                  "x": 6,
+                  "y": 9
+                },
+                {
+                  "x": 6,
+                  "y": 10
+                },
+                {
+                  "x": 5,
+                  "y": 10
+                },
+                {
+                  "x": 4,
+                  "y": 10
+                },
+                {
+                  "x": 3,
+                  "y": 10
+                },
+                {
+                  "x": 3,
+                  "y": 9
+                },
+                {
+                  "x": 2,
+                  "y": 9
+                },
+                {
+                  "x": 2,
+                  "y": 8
+                }
+              ],
+              "head": {
+                "x": 8,
+                "y": 4
+              },
+              "length": 17,
+              "latency": "77",
+              "shout": "",
+              "squad": "",
+              "customizations": {
+                "color": "#247ba0",
+                "head": "default",
+                "tail": "default"
+              }
+            }
+          ],
+          "hazards": []
+        },
+        "you": {
+          "id": "80c82059-064a-488b-980a-b588829f3dee",
+          "name": "buttle_snake_chil",
+          "health": 39,
+          "body": [
+            {
+              "x": 8,
+              "y": 4
+            },
+            {
+              "x": 9,
+              "y": 4
+            },
+            {
+              "x": 9,
+              "y": 5
+            },
+            {
+              "x": 9,
+              "y": 6
+            },
+            {
+              "x": 9,
+              "y": 7
+            },
+            {
+              "x": 8,
+              "y": 7
+            },
+            {
+              "x": 8,
+              "y": 8
+            },
+            {
+              "x": 8,
+              "y": 9
+            },
+            {
+              "x": 7,
+              "y": 9
+            },
+            {
+              "x": 6,
+              "y": 9
+            },
+            {
+              "x": 6,
+              "y": 10
+            },
+            {
+              "x": 5,
+              "y": 10
+            },
+            {
+              "x": 4,
+              "y": 10
+            },
+            {
+              "x": 3,
+              "y": 10
+            },
+            {
+              "x": 3,
+              "y": 9
+            },
+            {
+              "x": 2,
+              "y": 9
+            },
+            {
+              "x": 2,
+              "y": 8
+            }
+          ],
+          "head": {
+            "x": 8,
+            "y": 4
+          },
+          "length": 17,
+          "latency": "77",
+          "shout": "",
+          "squad": "",
+          "customizations": {
+            "color": "#247ba0",
+            "head": "default",
+            "tail": "default"
+          }
+        }
+      },
+      "continuation": [
+        {
+          "turn": 280,
+          "opponent_move": "right",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 281,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 282,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 283,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 284,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        },
+        {
+          "turn": 285,
+          "opponent_move": "up",
+          "food_appearing_after": []
+        }
+      ]
+    }
+  ]
+}

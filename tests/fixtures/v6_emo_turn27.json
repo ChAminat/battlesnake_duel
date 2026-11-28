@@ -1,0 +1,143 @@
+{
+  "source": {
+    "game_url": "https://arena.battlesnake.com/games/1539c540-5e85-4b72-a54d-7ce5092d826c",
+    "turn": 27,
+    "frames_sha256": "aac6d2b20bbabd266aa22361297ff41997121644540d7d54fa5a57c9fa5b04ed"
+  },
+  "payload": {
+    "game": {
+      "id": "1539c540-5e85-4b72-a54d-7ce5092d826c",
+      "timeout": 500,
+      "map": "standard",
+      "ruleset": {
+        "name": "standard",
+        "version": "fixture",
+        "settings": {
+          "hazardDamagePerTurn": 0
+        }
+      }
+    },
+    "turn": 27,
+    "you": {
+      "id": "33f2732e-781d-4d5c-b659-1c72dfd1bc12",
+      "name": "buttle_snake_chil",
+      "health": 93,
+      "body": [
+        {
+          "x": 5,
+          "y": 6
+        },
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 5,
+          "y": 4
+        },
+        {
+          "x": 6,
+          "y": 4
+        },
+        {
+          "x": 7,
+          "y": 4
+        },
+        {
+          "x": 7,
+          "y": 3
+        }
+      ],
+      "head": {
+        "x": 5,
+        "y": 6
+      },
+      "length": 6
+    },
+    "board": {
+      "width": 11,
+      "height": 11,
+      "food": [
+        {
+          "x": 0,
+          "y": 5
+        }
+      ],
+      "hazards": [],
+      "snakes": [
+        {
+          "id": "33f2732e-781d-4d5c-b659-1c72dfd1bc12",
+          "name": "buttle_snake_chil",
+          "health": 93,
+          "body": [
+            {
+              "x": 5,
+              "y": 6
+            },
+            {
+              "x": 5,
+              "y": 5
+            },
+            {
+              "x": 5,
+              "y": 4
+            },
+            {
+              "x": 6,
+              "y": 4
+            },
+            {
+              "x": 7,
+              "y": 4
+            },
+            {
+              "x": 7,
+              "y": 3
+            }
+          ],
+          "head": {
+            "x": 5,
+            "y": 6
+          },
+          "length": 6
+        },
+        {
+          "id": "aad323e7-dc2c-488b-b39a-a8d1c4346f4e",
+          "name": "emosnake_2_food_depth6_test",
+          "health": 95,
+          "body": [
+            {
+              "x": 4,
+              "y": 7
+            },
+            {
+              "x": 5,
+              "y": 7
+            },
+            {
+              "x": 6,
+              "y": 7
+            },
+            {
+              "x": 6,
+              "y": 8
+            },
+            {
+              "x": 6,
+              "y": 9
+            },
+            {
+              "x": 6,
+              "y": 10
+            }
+          ],
+          "head": {
+            "x": 4,
+            "y": 7
+          },
+          "length": 6
+        }
+      ]
+    }
+  }
+}

@@ -26,6 +26,36 @@ class ApiTests(unittest.TestCase):
         with patch.dict(os.environ, {"SNAKE_AUTHOR": "example-user"}):
             self.assertEqual(call("GET", "/")["body"]["author"], "example-user")
 
+    def test_duels_use_primary_strategy_and_report_effective_settings(self):
+        payload = {"game": {"ruleset": {"name": "standard"}, "map": "standard", "timeout": 500},
+                   "board": {"snakes": [{"id": "ours"}, {"id": "opponent"}]}}
+        with patch.dict(os.environ, {"MOVE_BUDGET_MS": "30", "MAX_DEPTH": "2"}):
+            with patch.object(server, "choose_move_with_info", return_value=("right", {})) as duel:
+                with patch.object(server.secondary, "choose_move_with_info") as other:
+                    result = call("POST", "/move", payload)
+                    self.assertEqual(result["body"], {"move": "right"})
+                    duel.assert_called_once_with(payload, budget_ms=30.0, max_depth=2)
+                    other.assert_not_called()
+            self.assertEqual(call("GET", "/healthz")["body"]["search"],
+                             {"move_budget_ms": 30.0, "max_depth": 2})
+
+    def test_secondary_games_cannot_change_next_duel_dispatch(self):
+        with patch.object(server, "choose_move_with_info", return_value=("right", {})) as duel:
+            with patch.object(server.secondary, "choose_move_with_info", return_value=("left", {})) as other:
+                for rules, board_map, count in (("standard", "standard", 4),
+                                                ("standard", "royale", 2),
+                                                ("constrictor", "", 2)):
+                    payload = {"game": {"ruleset": {"name": rules}, "map": board_map},
+                               "board": {"snakes": [{"id": str(i)} for i in range(count)]}}
+                    self.assertEqual(call("POST", "/move", payload)["body"], {"move": "left"})
+                duel.assert_not_called()
+                self.assertEqual(other.call_count, 3)
+                payload = {"game": {"ruleset": {"name": "standard"}},
+                           "board": {"snakes": [{"id": "ours"}, {"id": "opponent"}]}}
+                self.assertEqual(call("POST", "/move", payload)["body"], {"move": "right"})
+                self.assertEqual(duel.call_count, 1)
+                self.assertEqual(other.call_count, 3)
+
     def test_start_and_end(self):
         for path in ("/start", "/end"):
             result = call("POST", path, {"game": {"id": "test"}})

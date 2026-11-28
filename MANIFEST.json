@@ -1,121 +1,252 @@
 {
-  "schema_version": 1,
-  "scope": "runtime_release_only",
-  "version": "5.0.0",
-  "prepared_at_utc": "2026-11-28T11:30:52Z",
-  "repository": "https://github.com/ChAminat/battlesnake_duel",
-  "runtime_source_commit": "31b0898da53fe780214df688324497f61f8618ec",
-  "strategy_sha256": "f986ec4e37cbe4ab41ede8a00fd9645f419acfcb44e6203ac030d2a2744d989b",
-  "verified_settings": {
-    "MOVE_BUDGET_MS": 30,
-    "MAX_DEPTH": 6
-  },
+  "version": "6.2.0",
+  "status": "local_quality_gate_passed_release_prepared",
+  "publication_status": "PREPARED_NOT_CONFIRMED_DEPLOYED",
   "runtime": {
+    "attacks.py": "4d27eac2ccc1bf30e4f77bc39ef4d40e9e175ec2ac0e716dac143577b721cdcf",
+    "build_native.py": "aa6714950f52b89755815bc895932ad635c7c9b4e44a3bd662d15a03a86cf494",
+    "duel.py": "2d9b20812442facf02352b496c6c57790b407fd083a51eec00c9589c2820374b",
+    "escape.py": "dcc97d6702a257c637698a1a4a6c59e864c159e05227a2995568191fe32fa0e0",
+    "gunicorn.conf.py": "19b1074eef578550f2cc7691b67685e744f7336bb720369022a9ead237f4c0b8",
+    "matrix_game.py": "7637d26bfae3dce3156f200919c4ab4f2ae147eb36acade3ac4dcbd53fe95529",
+    "native_search.cpp": "354844f2203b9a080e98c3362682de853b20e6fc9731dacede12b6479c98f9cd",
+    "native_search.h": "9582a7d37ca20a51f63424a3f9d14d7d805b6bf8e6fd1fe50e4a7b4e4b6358f1",
+    "native_search.py": "1e96662d7b41604c7fd7d66a35cd8c140f4a7457721fc019858d3c315594d565",
+    "opponent_model.py": "4bbd985d34ed3d7b532082d9ba1aa771f923c61a389780ade3d6e3b4ebf2b1ee",
+    "secondary.py": "5c9e713c412e45240997e914fcc477e02373ea47a53ad966bb77968456f67462",
+    "server.py": "23019b9c14a2b1113e0641ca5ec8f796ca4f58fe0c23020a87ba3e5a464cdf0c",
+    "snake.py": "d122314c800011569b4a789b719bec849d50e1474a2a4b74a0f9bc30909ad7da"
+  },
+  "runtime_file_count": 13,
+  "runtime_bundle_sha256": "42e25a43ab1bfeb70efd628cb7f02683a31305785b90cb90a89124abe325af9e",
+  "deployment_files": {
+    ".python-version": "f50159fad3f4319868eb38717b91d55843c41e9803014c8de05e116a6d0bcfdc",
+    "Dockerfile": "bdec664cf8675fbf70c32593938fbbf4cd685d2996e4a7e22f3e754e7e4cfeb8",
+    "attacks.py": "4d27eac2ccc1bf30e4f77bc39ef4d40e9e175ec2ac0e716dac143577b721cdcf",
+    "build_native.py": "aa6714950f52b89755815bc895932ad635c7c9b4e44a3bd662d15a03a86cf494",
+    "duel.py": "2d9b20812442facf02352b496c6c57790b407fd083a51eec00c9589c2820374b",
+    "escape.py": "dcc97d6702a257c637698a1a4a6c59e864c159e05227a2995568191fe32fa0e0",
+    "gunicorn.conf.py": "19b1074eef578550f2cc7691b67685e744f7336bb720369022a9ead237f4c0b8",
+    "matrix_game.py": "7637d26bfae3dce3156f200919c4ab4f2ae147eb36acade3ac4dcbd53fe95529",
+    "native_search.cpp": "354844f2203b9a080e98c3362682de853b20e6fc9731dacede12b6479c98f9cd",
+    "native_search.h": "9582a7d37ca20a51f63424a3f9d14d7d805b6bf8e6fd1fe50e4a7b4e4b6358f1",
+    "native_search.py": "1e96662d7b41604c7fd7d66a35cd8c140f4a7457721fc019858d3c315594d565",
+    "opponent_model.py": "4bbd985d34ed3d7b532082d9ba1aa771f923c61a389780ade3d6e3b4ebf2b1ee",
+    "requirements.txt": "f0962c42e3f87f0d4e77779c4c06314b9018f81f93d70e475f39842ea6667696",
+    "secondary.py": "5c9e713c412e45240997e914fcc477e02373ea47a53ad966bb77968456f67462",
+    "server.py": "23019b9c14a2b1113e0641ca5ec8f796ca4f58fe0c23020a87ba3e5a464cdf0c",
+    "snake.py": "d122314c800011569b4a789b719bec849d50e1474a2a4b74a0f9bc30909ad7da"
+  },
+  "deployment_file_count": 16,
+  "settings": {
+    "MOVE_BUDGET_MS": 80,
+    "MAX_DEPTH": 10,
+    "main_search_budget_ms": 65,
+    "root_refinement_reserve_ms": 15,
+    "root_reserve_formula": "min(15, max(0, B - 30))",
+    "conditional_extra_depth_max": 4,
+    "conditional_horizon_cap": 12,
+    "conditional_horizon_formula": "min(12, actual_completed_depth + 4)",
+    "refinement_order": "complete matrix first, then conditional complete deeper matrices",
+    "horizon_guaranteed_per_request": false
+  },
+  "library_defaults": {
+    "budget_ms": 30,
+    "max_depth": 6,
+    "note": "HTTP passes80/10 explicitly."
+  },
+  "environment": {
     "python": "3.12.14",
     "gunicorn": "27.0.1",
-    "start_command": "gunicorn --config gunicorn.conf.py server:app"
+    "gunicorn_worker_class": "gthread",
+    "gunicorn_workers": 1,
+    "gunicorn_threads": 4,
+    "native_abi": 1,
+    "native_compiler_requirement": "GNU g++ with C++17 support on Linux",
+    "build_command": "pip install -r requirements.txt",
+    "start_command": "gunicorn --config gunicorn.conf.py server:app",
+    "health_check_path": "/healthz"
   },
-  "files": {
-    "server.py": {
-      "sha256": "a138f973606007642923c5a7667d874de3c28bd39ed816f0e06c02e47331beca",
-      "bytes": 5628
-    },
-    "snake.py": {
-      "sha256": "f986ec4e37cbe4ab41ede8a00fd9645f419acfcb44e6203ac030d2a2744d989b",
-      "bytes": 58930
-    },
-    "secondary.py": {
-      "sha256": "5c9e713c412e45240997e914fcc477e02373ea47a53ad966bb77968456f67462",
-      "bytes": 13636
-    },
-    "gunicorn.conf.py": {
-      "sha256": "d8582180f90f57c58446e811cc0b9eefe9d4c9004cdaec4970792ca327306a23",
-      "bytes": 506
-    },
-    "requirements.txt": {
-      "sha256": "f0962c42e3f87f0d4e77779c4c06314b9018f81f93d70e475f39842ea6667696",
-      "bytes": 17
-    },
-    "Dockerfile": {
-      "sha256": "b6d8a7986c4f4a1f8ed2f87b57edba570578449c45c7bc90cfe294b7b742812f",
-      "bytes": 319
-    },
-    ".python-version": {
-      "sha256": "f50159fad3f4319868eb38717b91d55843c41e9803014c8de05e116a6d0bcfdc",
-      "bytes": 8
-    }
+  "native_build": {
+    "required_hosted_backend": "native_cpp",
+    "startup": "gunicorn on_starting checks hashes; compiles missing/stale binary before accepting requests; refuses inactive native backend",
+    "source_sha256": "354844f2203b9a080e98c3362682de853b20e6fc9731dacede12b6479c98f9cd",
+    "header_sha256": "9582a7d37ca20a51f63424a3f9d14d7d805b6bf8e6fd1fe50e4a7b4e4b6358f1",
+    "builder_sha256": "aa6714950f52b89755815bc895932ad635c7c9b4e44a3bd662d15a03a86cf494",
+    "local_validation_binary_sha256": "17b3871c789fac69ec78a2954f0d8a80f2b83344c90d19632a90d1bc4a0b704f",
+    "local_validation_build_metadata_sha256": "bbb6f6a8ac1dbc7baefd0f8dfaa4832e6d8bc72707fe84b76bba4d969c600277",
+    "binary_policy": "The local.so hash is evidence for local validation, not a required cross-platform deployment hash. Rebuild on Render, verify embedded source/header hashes, record actual compiler/flags/binary hash and keep that deployment binary fixed throughout its Arena series.",
+    "windows": "Portable Python fallback is supported; equal strength or speed at the same time budget is not claimed."
   },
-  "validation": {
-    "public_commit_compatibility": {
-      "commit": "31b0898da53fe780214df688324497f61f8618ec",
-      "test_files": [
-        "tests/test_server.py",
-        "tests/test_snake.py"
-      ],
-      "tests": 27,
-      "passed": 27,
-      "failed": 0,
-      "environment": "Linux, Python 3.12.14, isolated download of public commit"
+  "unit_tests": {
+    "passed": 156,
+    "elapsed_seconds": 3.947,
+    "modules": 14,
+    "fixture_files": 6,
+    "command": "python -m unittest discover -s tests -v",
+    "archive": "reports/v6/iteration3/legacy_tests_release.log",
+    "publication_scope": "The repository suite contains these156 tests and6 fixture files."
+  },
+  "development_native_oracle": {
+    "passed": 15,
+    "scope": "Independent development evidence, not part of the published156-test unittest command or an additional claim about repository CI.",
+    "joint_physics_transitions": 30720,
+    "exact_searches_tt_on_off": 160,
+    "shared_tt_roundtrips": 40,
+    "parallel_requests": 48,
+    "archive": "reports/v6/experiments/v62_native_runtime_final_verification.json"
+  },
+  "historical_position_diagnostics": {
+    "cases": 25,
+    "forced_win_regressions": 0,
+    "new_immediate_loss_risks": 0,
+    "positions_with_living_alternative": 16,
+    "positions_choosing_living_alternative": 15,
+    "archive": "reports/v6/iteration3/recorded_diagnostics_frozen.json",
+    "limits": "Archived positions, not full-game victories; one-step survival does not imply eventual win."
+  },
+  "http_validation": {
+    "status": "PASS",
+    "budget_ms": 80,
+    "max_depth": 10,
+    "requests": 168,
+    "serial_requests": 80,
+    "serial_p95_ms": 81.8155349988956,
+    "serial_max_ms": 83.86268799949903,
+    "concurrent4_requests": 80,
+    "concurrent4_p95_ms": 95.91892200114671,
+    "concurrent4_max_ms": 99.45908699955908,
+    "errors": 0,
+    "responses_at_or_above500ms": 0,
+    "native_evidence_verified": true,
+    "archive": "reports/v6/iteration3/http_final/summary.json",
+    "limits": "Linux loopback and local CPU, not Render internet/TLS/cold-start latency or reference win rate."
+  },
+  "final_local_results": {
+    "placeholder": "FINAL_LOCAL_RESULTS",
+    "status": "PASS",
+    "release_gate": "PASS",
+    "candidate_configuration": {
+      "backend": "native_cpp",
+      "budget_ms": 80,
+      "max_depth": 10
     },
-    "separate_development_bundle": {
-      "unit_tests_passed": 64,
-      "physics_transition_comparisons": 36960,
-      "physics_mismatches": 0,
-      "included_in_runtime_release": false
+    "baseline_configuration": {
+      "version": "previous_v5",
+      "backend": "python",
+      "budget_ms": 30,
+      "max_depth": 6
     },
-    "local_primary_duels": {
-      "games": 112,
-      "wins": 101,
-      "losses": 11,
-      "draws": 0,
-      "errors": 0,
-      "unfinished": 0,
-      "candidate_budget_ms": 30,
-      "candidate_depth_cap": 6,
-      "previous_budget_ms": 30,
-      "previous_depth_cap": 2,
-      "opponents_are_our_previous_versions": true,
-      "opponents": {
-        "v2.1": {
-          "games": 40,
-          "wins": 37,
-          "losses": 3,
-          "draws": 0
+    "primary_head_to_head": {
+      "win": 34,
+      "loss": 3,
+      "draw": 3,
+      "games": 40,
+      "net_wins": 31,
+      "win_fraction": 0.85
+    },
+    "paired_seed_sign_test": {
+      "positive": 17,
+      "negative": 0,
+      "tied": 3,
+      "p_one_sided": 7.62939453125e-06
+    },
+    "surrogates_candidate": {
+      "win": 32,
+      "loss": 0,
+      "draw": 0,
+      "games": 32
+    },
+    "surrogates_previous": {
+      "win": 31,
+      "loss": 0,
+      "draw": 1,
+      "games": 32
+    },
+    "surrogate_families": {
+      "food_race": {
+        "candidate": {
+          "win": 8,
+          "loss": 0,
+          "draw": 0
         },
-        "v4": {
-          "games": 40,
-          "wins": 33,
-          "losses": 7,
-          "draws": 0
+        "previous": {
+          "win": 7,
+          "loss": 0,
+          "draw": 1
+        }
+      },
+      "space_guard": {
+        "candidate": {
+          "win": 8,
+          "loss": 0,
+          "draw": 0
         },
-        "v3": {
-          "games": 32,
-          "wins": 31,
-          "losses": 1,
-          "draws": 0
+        "previous": {
+          "win": 8,
+          "loss": 0,
+          "draw": 0
+        }
+      },
+      "hunter": {
+        "candidate": {
+          "win": 8,
+          "loss": 0,
+          "draw": 0
+        },
+        "previous": {
+          "win": 8,
+          "loss": 0,
+          "draw": 0
+        }
+      },
+      "tail_runner": {
+        "candidate": {
+          "win": 8,
+          "loss": 0,
+          "draw": 0
+        },
+        "previous": {
+          "win": 8,
+          "loss": 0,
+          "draw": 0
         }
       }
     },
-    "additional_local_duels": {
-      "opponent": "our v4",
-      "games": 24,
-      "wins": 18,
-      "losses": 6,
-      "draws": 0,
-      "starts": "Historical Arena initial boards, with new reactive games and both sides",
-      "included_in_primary_112": false
+    "independent_full_trace_audit": {
+      "status": "PASS",
+      "traces": 104
     },
-    "new_course_reference_games_at_preparation": 0,
-    "homework_60_points_confirmed": false,
-    "limitations": [
-      "Local opponents are not course references.",
-      "Local timing excludes hosting queues, cold starts and Arena network latency.",
-      "Finite empirical results do not guarantee absence of regressions in all duel positions."
-    ]
+    "technical_gates": {
+      "unit_tests": "156/156 PASS",
+      "http_requests": "168/168 PASS",
+      "historical_positions": "25/25 PASS"
+    },
+    "interpretation": "Completed frozen local production-configuration comparison, not algorithm-only improvement, course-reference win rate, deployment confirmation or a guarantee of future performance.",
+    "quality_gate_archive": "reports/v6/iteration3/QUALITY_GATE.json",
+    "quality_gate_sha256": "e6d84a944ceb3bbd8a8044ab82599f75558864f9d41f0aa586ca74af2109fc5d"
   },
-  "publication_at_preparation": {
-    "runtime_published_to_master": true,
-    "render_v5_deployment_verified": false,
-    "note": "Code publication is verified by immutable commit and file hashes. Live Render deployment and course-reference results require subsequent verification."
-  }
+  "arena_results": {
+    "placeholder": "ARENA_RESULTS_PENDING",
+    "status": "PENDING",
+    "completed": 0,
+    "planned": 33,
+    "rounds": 11,
+    "sequential_order_per_round": [
+      "Novice",
+      "Apprentice",
+      "Journeyman"
+    ],
+    "expert_games": 0,
+    "expert_status": "Private in the last verified access record",
+    "report": "Separate follow-up report after publication and completion of all33 games."
+  },
+  "limitations": [
+    "Live raw+100 is not a calibrated win probability.",
+    "Known current food only; no future random food spawn model.",
+    "Finite matrix security with numeric tolerance is not a global full-game guarantee.",
+    "A sampled mixed action may lose to a particular reply; some strategically justified draws remain.",
+    "Local v5, own surrogates and Untimely are not the course reference opponents.",
+    "Other-mode policy in secondary.py is unchanged."
+  ]
 }
