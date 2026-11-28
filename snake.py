@@ -21,6 +21,9 @@ DEFAULT_WEIGHTS = {
     "safe_space": 20.0, "food_distance": 0.0, "survival": 1.0,
 }
 WIN = 100000.0
+# Distant forecast steps are less reliable than avoiding an imminent death.
+# Fixed before independent match validation; not a probability calibration.
+SURVIVAL_DISCOUNT = 0.9
 
 
 @dataclass(frozen=True, slots=True)
@@ -341,8 +344,42 @@ def _forecast_move(state: State, snake_id: str) -> str:
     ))
 
 
+def _pursuit_move(state: State, snake_id: str) -> str:
+    """A second forecast: a healthy larger snake pursues the shorter head.
+
+    The target is the currently observed head, never our simultaneously chosen
+    next action. Food takes priority at low health; all steps obey the same
+    body and immediate head-safety filters as the straight/food model.
+    """
+    mine = next(s for s in state.snakes if s.id == snake_id)
+    targets = [s for s in state.snakes
+               if s.id != snake_id and len(s.body) < len(mine.body)]
+    if mine.health <= 20 or not targets:
+        return _forecast_move(state, snake_id)
+    moves = legal_moves(state, snake_id)
+    if not moves:
+        return _default_move(mine)
+    moves = _head_safe_moves(state, snake_id, moves) or moves
+    target = min(targets, key=lambda s: abs(s.head[0] - mine.head[0])
+                 + abs(s.head[1] - mine.head[1]))
+    escapes = legal_moves(state, target.id)
+    if len(escapes) == 1:
+        destination = _neighbor(target.head, escapes[0])
+        interception = next((a for a in moves
+                             if _neighbor(mine.head, a) == destination), None)
+        if interception is not None:
+            return interception
+    blocked = {p for s in state.snakes for p in s.body[:-1]}
+    distances = _distances(state, target.head, blocked)
+    forward = _default_move(mine)
+    return min(moves, key=lambda a: (
+        distances.get(_neighbor(mine.head, a), 10000), a != forward,
+    ))
+
+
 def _survival_probe(state: State, you_id: str, opponent_id: str,
-                    horizon: int, deadline: float, node_limit: int = 800) -> tuple[int, int]:
+                    horizon: int, deadline: float, node_limit: int = 800,
+                    opponent_model: str = "straight") -> tuple[int, int]:
     """Exact own-body motion under one forecast; bounded tactical heuristic.
 
     A completed failure means no continuation under this forecast and our
@@ -352,6 +389,7 @@ def _survival_probe(state: State, you_id: str, opponent_id: str,
     """
     nodes, reached = 0, -1
     failed = set()
+    forecast = _pursuit_move if opponent_model == "pursuit" else _forecast_move
 
     def visit(position: State, depth: int) -> bool:
         nonlocal nodes, reached
@@ -370,7 +408,7 @@ def _survival_probe(state: State, you_id: str, opponent_id: str,
         moves = legal_moves(position, you_id)
         moves = _head_safe_moves(position, you_id, moves) or moves
         # Both players choose from the same pre-move state.
-        reply = _forecast_move(position, opponent_id)
+        reply = forecast(position, opponent_id)
         for move in moves:
             child = advance(position, {you_id: move, opponent_id: reply})
             if visit(child, depth + 1):
@@ -450,8 +488,12 @@ def choose_move_with_info(payload: dict, *, budget_ms: float = 60.0,
     # of the same budget rather than adding time after the minimax deadline.
     blocked = {p for s in state.snakes for p in s.body[:-1]}
     other_distances = [(s, _distances(state, s.head, blocked)) for s in opponents]
+    larger_nearby = any(len(s.body) > len(mine.body)
+                        and abs(s.head[0] - mine.head[0])
+                        + abs(s.head[1] - mine.head[1]) <= 6 for s in opponents)
     crowded = (w["survival"] > 0 and len(choices) > 1 and len(mine.body) >= 8
-               and _safe_area(state, mine, blocked, other_distances) < len(mine.body) + 6)
+               and (larger_nearby or _safe_area(state, mine, blocked, other_distances)
+                    < len(mine.body) + 6))
     search_deadline = deadline - (min(20.0, budget_ms * 0.65) / 1000 if crowded else 0)
 
     cache: dict[tuple[State, int], float] = {}
@@ -515,38 +557,64 @@ def choose_move_with_info(payload: dict, *, budget_ms: float = 60.0,
         # With no safe immediate action we must take a chance. Use the same
         # forecast to choose that chance, rather than assuming every option is
         # equally doomed and blindly returning the first direction.
-        forecast_responses = responses if safe_choices else [_forecast_move(state, opponent_id)]
         likely_response = _forecast_move(state, opponent_id)
         profiles, rollout_nodes = {}, 0
+        utilities = {}
         worst_profiles, response_profiles = {}, {}
+        models = {"straight": _forecast_move}
+        if len(opponents[0].body) > len(mine.body):
+            models["pursuit"] = _pursuit_move
+        model_profiles = {name: {} for name in models}
+        model_utilities = {name: {} for name in models}
+        model_responses = {name: {} for name in models}
+        likely_by_model = {name: forecast(state, opponent_id)
+                           for name, forecast in models.items()}
         try:
             for a in candidates:
-                outcomes = {}
-                for b in forecast_responses:
-                    child = advance(state, {you_id: a, opponent_id: b})
-                    survived, count = _survival_probe(child, you_id, opponent_id,
-                                                      horizon - 1, deadline)
-                    rollout_nodes += count
-                    outcomes[b] = survived + 1
-                # Long forecasts are uncertain. Give the current-heading
-                # forecast extra weight rather than treating every speculative
-                # turn as an adversarial certainty. Immediate tactics still
-                # come from minimax and the head-safety filter above.
-                normalizer = sum(3 if b == likely_response else 1 for b in outcomes)
-                profiles[a] = sum(v * (3 if b == likely_response else 1)
-                                  for b, v in outcomes.items()) / normalizer
-                worst_profiles[a] = min(outcomes.values())
-                response_profiles[a] = outcomes
-            predicted_best = max(profiles.values())
+                outcomes_by_model = {}
+                for name in models:
+                    expected = likely_by_model[name]
+                    forecast_responses = responses if safe_choices else [expected]
+                    outcomes = {}
+                    for b in forecast_responses:
+                        child = advance(state, {you_id: a, opponent_id: b})
+                        survived, count = _survival_probe(
+                            child, you_id, opponent_id, horizon - 1, deadline,
+                            opponent_model=name)
+                        rollout_nodes += count
+                        outcomes[b] = survived + 1
+                    normalizer = sum(3 if b == expected else 1 for b in outcomes)
+                    model_profiles[name][a] = sum(v * (3 if b == expected else 1)
+                                                  for b, v in outcomes.items()) / normalizer
+                    model_utilities[name][a] = sum(
+                        (1 - SURVIVAL_DISCOUNT ** v) / (1 - SURVIVAL_DISCOUNT)
+                        * (3 if b == expected else 1)
+                        for b, v in outcomes.items()) / normalizer
+                    model_responses[name][a] = outcomes
+                    outcomes_by_model[name] = outcomes
+                # Be conservative between distinct opponent behaviors. This
+                # is still a bounded forecast, not an adversarial safety proof.
+                profiles[a] = min(values[a] for values in model_profiles.values())
+                utilities[a] = min(values[a] for values in model_utilities.values())
+                worst_profiles[a] = min(v for outcomes in outcomes_by_model.values()
+                                        for v in outcomes.values())
+                response_profiles[a] = outcomes_by_model["straight"]
+            predicted_best = max(utilities.values())
             # Only change a completed minimax decision when the longer body
             # forecast distinguishes it from a better survival alternative.
-            if profiles.get(best_move, 0) < predicted_best:
-                best_move = max(candidates, key=lambda a: (profiles[a], initial[a]))
+            if utilities.get(best_move, 0) < predicted_best:
+                best_move = max(candidates, key=lambda a: (utilities[a], initial[a]))
             survival_info = {"horizon": horizon, "nodes": rollout_nodes,
                              "survival_by_move": profiles,
                              "worst_by_move": worst_profiles,
                              "forecast_response": likely_response,
-                             "responses_by_move": response_profiles}
+                             "responses_by_move": response_profiles,
+                             "models": model_profiles,
+                             "utility_by_move": utilities,
+                             "utility_by_model": model_utilities,
+                             "utility_discount": SURVIVAL_DISCOUNT,
+                             "responses_by_model": model_responses,
+                             "forecasts_by_model": likely_by_model}
         except _SearchTimeout:
             survival_info = {"horizon": horizon, "incomplete": True}
     return best_move, {"depth": completed_depth, "nodes": nodes,
