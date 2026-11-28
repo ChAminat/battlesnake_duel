@@ -56,6 +56,13 @@ def reply(start_response, status: str, data: dict):
 
 def app(environ, start_response):
     """Stateless WSGI callable; concurrent games never share a board."""
+    raw_path = environ.get("PATH_INFO", "/")
+    if raw_path == "/v4" or raw_path.startswith("/v4/"):
+        import candidate_server
+        candidate_environ = dict(environ)
+        candidate_environ["PATH_INFO"] = raw_path[3:] or "/"
+        candidate_environ["SCRIPT_NAME"] = environ.get("SCRIPT_NAME", "") + "/v4"
+        return candidate_server.app(candidate_environ, start_response)
     method = environ.get("REQUEST_METHOD", "GET").upper()
     path = environ.get("PATH_INFO", "/").rstrip("/") or "/"
     if method == "GET" and path == "/":
