@@ -1,26 +1,121 @@
 {
-  "version": "1.0.0",
+  "schema_version": 1,
+  "scope": "runtime_release_only",
+  "version": "5.0.0",
+  "prepared_at_utc": "2026-11-28T11:30:52Z",
+  "repository": "https://github.com/ChAminat/battlesnake_duel",
+  "runtime_source_commit": "31b0898da53fe780214df688324497f61f8618ec",
+  "strategy_sha256": "f986ec4e37cbe4ab41ede8a00fd9645f419acfcb44e6203ac030d2a2744d989b",
+  "verified_settings": {
+    "MOVE_BUDGET_MS": 30,
+    "MAX_DEPTH": 6
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "gunicorn": "27.0.1",
+    "start_command": "gunicorn --config gunicorn.conf.py server:app"
+  },
   "files": {
-    ".dockerignore": "3d06af7669e9c70bd434ed66905bbe9a32f53d6119d1c720f1a065a6c6e8329b",
-    ".gitignore": "ab6298d93ce09795b88fac0cd1f6a9b93e7f08447c78c2088dbdac8cb50c1cf5",
-    ".python-version": "f50159fad3f4319868eb38717b91d55843c41e9803014c8de05e116a6d0bcfdc",
-    "Dockerfile": "e3ac7e91c6f8d0e86deaca6b613bbd034c71c6b536811ea2958fce1d8a0d3895",
-    "README.md": "4aa69fab8747ee45e546c63836836cc3ba9b636fb9c323490d52a65e628cbc3c",
-    "examples/move.json": "8f50e9935cb36b2c8189bd200bebebe67597d2aece5b786ab66700fc9bd1dceb",
-    "gunicorn.conf.py": "d8582180f90f57c58446e811cc0b9eefe9d4c9004cdaec4970792ca327306a23",
-    "reports/VALIDATION_RU.md": "cc35c14f0ade38e734f8f0ee294b25e85bb7d7e82e110c8eebe94e0c57828f57",
-    "reports/http_probe.json": "3e207e81a9970038e113bcd330e5f4420fb68df2d8674d89597cbb4d5e235c1f",
-    "reports/local_benchmark.json": "291177dcf775e56528266e577edbe88d02966ddccd2dcc2f32a1238f0aa9bb1c",
-    "reports/local_benchmark.md": "a837d16b524a2daebb6dc5524a0a4d5160e69182ba1ce0c91d192f6f443848e1",
-    "reports/official_smoke.json": "c2535f32b2a1d91e851d4d9a9cb68e888566d30f5315bcd416a21dc0ae064cf0",
-    "reports/production_smoke.json": "d27e2c0672ba367bdbb1b3825136d2cd751bbd99c7cbd848fc4005257e1fbd4c",
-    "reports/unit_tests.txt": "e6964932671326019433ec7007585510bbb1c3c0b181eb1975be15f488e4c655",
-    "requirements.txt": "f0962c42e3f87f0d4e77779c4c06314b9018f81f93d70e475f39842ea6667696",
-    "server.py": "bd3003600e20edd40542d4e92dd31b9fb8466ae2a0770ce9cf11c29ef46b53a0",
-    "snake.py": "30dfa8cff5a09fe73605753dde1a746bf9dfb050e9a169d2b870f4b42987ac6c",
-    "tests/test_server.py": "a5de8fccaf2bc5a31c4f5727aa763666778d9eafd15d22d9a8a56d4a1f714c1b",
-    "tests/test_snake.py": "918a24019f0617e269bf1ca79d98e115d38b0eadbfa3f8ce25924f16abaff7c9",
-    "tools/benchmark.py": "2547e5959fe853ea8fd7267f3f2375e481f0e1746933ff14a0eb1ebdf645f6a1",
-    "tools/probe.py": "4c310cec402b19cb105fe5feedaa27726d2b476645cec38d990c0ebdde2b7378"
+    "server.py": {
+      "sha256": "a138f973606007642923c5a7667d874de3c28bd39ed816f0e06c02e47331beca",
+      "bytes": 5628
+    },
+    "snake.py": {
+      "sha256": "f986ec4e37cbe4ab41ede8a00fd9645f419acfcb44e6203ac030d2a2744d989b",
+      "bytes": 58930
+    },
+    "secondary.py": {
+      "sha256": "5c9e713c412e45240997e914fcc477e02373ea47a53ad966bb77968456f67462",
+      "bytes": 13636
+    },
+    "gunicorn.conf.py": {
+      "sha256": "d8582180f90f57c58446e811cc0b9eefe9d4c9004cdaec4970792ca327306a23",
+      "bytes": 506
+    },
+    "requirements.txt": {
+      "sha256": "f0962c42e3f87f0d4e77779c4c06314b9018f81f93d70e475f39842ea6667696",
+      "bytes": 17
+    },
+    "Dockerfile": {
+      "sha256": "b6d8a7986c4f4a1f8ed2f87b57edba570578449c45c7bc90cfe294b7b742812f",
+      "bytes": 319
+    },
+    ".python-version": {
+      "sha256": "f50159fad3f4319868eb38717b91d55843c41e9803014c8de05e116a6d0bcfdc",
+      "bytes": 8
+    }
+  },
+  "validation": {
+    "public_commit_compatibility": {
+      "commit": "31b0898da53fe780214df688324497f61f8618ec",
+      "test_files": [
+        "tests/test_server.py",
+        "tests/test_snake.py"
+      ],
+      "tests": 27,
+      "passed": 27,
+      "failed": 0,
+      "environment": "Linux, Python 3.12.14, isolated download of public commit"
+    },
+    "separate_development_bundle": {
+      "unit_tests_passed": 64,
+      "physics_transition_comparisons": 36960,
+      "physics_mismatches": 0,
+      "included_in_runtime_release": false
+    },
+    "local_primary_duels": {
+      "games": 112,
+      "wins": 101,
+      "losses": 11,
+      "draws": 0,
+      "errors": 0,
+      "unfinished": 0,
+      "candidate_budget_ms": 30,
+      "candidate_depth_cap": 6,
+      "previous_budget_ms": 30,
+      "previous_depth_cap": 2,
+      "opponents_are_our_previous_versions": true,
+      "opponents": {
+        "v2.1": {
+          "games": 40,
+          "wins": 37,
+          "losses": 3,
+          "draws": 0
+        },
+        "v4": {
+          "games": 40,
+          "wins": 33,
+          "losses": 7,
+          "draws": 0
+        },
+        "v3": {
+          "games": 32,
+          "wins": 31,
+          "losses": 1,
+          "draws": 0
+        }
+      }
+    },
+    "additional_local_duels": {
+      "opponent": "our v4",
+      "games": 24,
+      "wins": 18,
+      "losses": 6,
+      "draws": 0,
+      "starts": "Historical Arena initial boards, with new reactive games and both sides",
+      "included_in_primary_112": false
+    },
+    "new_course_reference_games_at_preparation": 0,
+    "homework_60_points_confirmed": false,
+    "limitations": [
+      "Local opponents are not course references.",
+      "Local timing excludes hosting queues, cold starts and Arena network latency.",
+      "Finite empirical results do not guarantee absence of regressions in all duel positions."
+    ]
+  },
+  "publication_at_preparation": {
+    "runtime_published_to_master": true,
+    "render_v5_deployment_verified": false,
+    "note": "Code publication is verified by immutable commit and file hashes. Live Render deployment and course-reference results require subsequent verification."
   }
 }
